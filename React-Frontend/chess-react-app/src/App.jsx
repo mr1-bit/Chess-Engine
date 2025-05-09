@@ -1,7 +1,7 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+// import { useState } from 'react'
+// import reactLogo from './assets/react.svg'
+// import viteLogo from '/vite.svg'
+
 import Board from './Board'
 
 function App() {
@@ -12,9 +12,7 @@ function App() {
     <>
     
         <h1>test</h1>
-        <Board/>
-       
-        
+        {/* <Board/> */}
 
     </>
   )

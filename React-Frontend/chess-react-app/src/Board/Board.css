@@ -1,0 +1,26 @@
+.board{
+  /* padding: 20px; */
+  /* margin: 50%; */
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  margin-top: 5%;
+
+
+}
+.tiles{
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    
+    width: 600px;
+    height: 600px;
+  
+}
+.tiles .black{
+    background-color: #000000;
+
+}
+.tiles .white{
+    background-color: #ffffff;
+}

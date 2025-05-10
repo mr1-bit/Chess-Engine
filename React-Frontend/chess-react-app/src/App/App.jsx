@@ -2,7 +2,9 @@
 // import reactLogo from './assets/react.svg'
 // import viteLogo from '/vite.svg'
 
-import Board from './Board'
+import './App.css'
+import Board from '../Board/Board.jsx'
+
 
 function App() {
 
@@ -10,9 +12,7 @@ function App() {
 
   return (
     <>
-    
-        <h1>test</h1>
-        {/* <Board/> */}
+        <Board/>
 
     </>
   )

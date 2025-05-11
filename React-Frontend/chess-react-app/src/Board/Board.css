@@ -1,8 +1,9 @@
 .board{
   /* padding: 20px; */
   /* margin: 50%; */
+  grid-template-columns: calc(.25*100px) calc(8*100px);
   justify-content: center;
-  display: flex;
+  display: grid;
   align-items: center;
   margin-top: 5%;
 
@@ -18,9 +19,9 @@
   
 }
 .tiles .black{
-    background-color: #000000;
+    background-color: #B48764;
 
 }
 .tiles .white{
-    background-color: #ffffff;
+    background-color: #F0D8B7;
 }

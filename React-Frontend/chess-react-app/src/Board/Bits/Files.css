@@ -1,0 +1,15 @@
+.file{
+
+  grid-column: 2; /* spans the 8 files of the board */
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: calc(0.25*100px);
+  width: calc(6*100px);
+  font-weight: bold;
+  font-size: 1.2em;
+  margin-top: 5px;
+ 
+}
+
+  

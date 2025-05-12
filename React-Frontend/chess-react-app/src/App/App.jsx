@@ -4,6 +4,7 @@
 
 import './App.css'
 import Board from '../Board/Board.jsx'
+import "../index.css";
 
 
 function App() {

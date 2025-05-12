@@ -1,5 +1,25 @@
+/* @import '../index.css'; */
+
+/* @import url('https://fonts.googleapis.com/css2?family=Sofia+Sans&display=swap'); */
 
 html, body {
+  margin: 0;
+  padding: 0;
+  background:#202020;;
+}
+
+.App{
+  display: grid;
+  place-content: center;
+
+  height: 100vh;
+
+  font-family: 'Sofia Sans', sans-serif;
+  grid-template-columns: auto 220px;
+
+}
+
+/* html, body {
     margin: 0;
     padding: 0;
     font-family: 'Courier New', Courier, monospace;
@@ -10,4 +30,4 @@ html, body {
     display: grid;
     place-content: center;
     height: 100vh;
-    background-color: #f0d9b5;}
+    background-color: #f0d9b5;} */

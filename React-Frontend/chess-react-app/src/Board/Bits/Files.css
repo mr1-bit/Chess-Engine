@@ -1,15 +1,19 @@
-.file{
+.files {
+    color : white;
+    height: 25;
+    grid-column: 2;
+    
+    display: grid;
+    justify-content: space-between;
+    align-items: center;
+    font-size: calc(.25*100px);
+    font-weight: bold;
+    text-align: center;
+    grid-template-columns: repeat(8, 1fr);
+    
 
-  grid-column: 2; /* spans the 8 files of the board */
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  height: calc(0.25*100px);
-  width: calc(6*100px);
-  font-weight: bold;
-  font-size: 1.2em;
-  margin-top: 5px;
- 
+
+
+
 }
 
-  

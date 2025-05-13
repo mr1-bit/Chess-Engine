@@ -1,5 +1,43 @@
-.dropdown{
-	
-	/* z-index: 10; */
+.menuIcon{
+	font-size: 200%;
+	margin: 0;
+	background-color: beige;
+
 }
 
+
+.DropDownToggle{
+	background-color: beige;
+	border-radius: 1px;
+}
+
+.DropDown{
+	margin: 5px;
+}
+
+.DropDownItem{
+	text-decoration: none;
+	color: black;
+	background-color: beige;
+	padding: 20px;
+	margin: 0;
+	
+	box-shadow: 0 4px 8px 0 rgba(0,0,0, 0,2);
+}
+hr{
+	width: 100px;
+	margin: 0;
+	border: 1px solid black;
+	
+}
+
+.DropDownDiv{
+	display: block;
+	justify-content: space-between;
+	display: grid;
+	margin: 0px;
+	border: 2px solid black;
+	border-radius: 2px;
+	overflow: none;
+	
+}

@@ -10,3 +10,10 @@
     --tile-size: 50px;
   }
 }
+.BoardContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 94vh;
+  /* background-color: var(--bg-color); */
+}

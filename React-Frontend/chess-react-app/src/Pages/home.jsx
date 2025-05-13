@@ -8,7 +8,9 @@ function Home(){
 
 	return (
     		<>
+			<div className='BoardContainer'>
 			<Board/>
+			</div>
 		</>
         		
     		

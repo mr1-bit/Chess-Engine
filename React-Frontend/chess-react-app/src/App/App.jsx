@@ -7,19 +7,26 @@ import "../index.css";
 import  Home  from '../pages/home';
 import  Login  from '../Pages/login';
 import Layout from '../layout';
+import DropdownMenu from '../Menu/dropdown';
 
 
 function App() {
 
     return(
-      <Router>
-        <Routes>
-          <Route element={<Layout/>}>
-            <Route path="/" element={<Home/>}/>
-            <Route path="/Login" element={<Login/>}/>
-          </Route>
-        </Routes>
-      </Router>
+
+      <>
+      <DropdownMenu />
+       <Router>
+         <Routes>
+           <Route element={<Layout/>}>
+             <Route path="/" element={<Home/>}/>
+             <Route path="/Login" element={<Login/>}/>
+           </Route>
+         </Routes>
+       </Router>
+      </>
+      
+
     );
 }
 

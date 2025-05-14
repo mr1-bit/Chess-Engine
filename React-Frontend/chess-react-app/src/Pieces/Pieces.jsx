@@ -2,55 +2,49 @@ import "./Pieces.css";
 import Piece from "./Piece";
 
 const Pieces = () => {
-    const possition = new Array(8).fill('').map((x => new Array(8).fill('')));
-    possition[0][0] = 'wr';
-    possition[1][0] = 'wn';
-    possition[2][0] = 'wb';
-    possition[3][0] = 'wq';
-    possition[4][0] = 'wk';
-    possition[5][0] = 'wb';
-    possition[6][0] = 'wn';
-    possition[7][0] = 'wr';
-    possition[0][1] = 'wp';
-    possition[1][1] = 'wp';
-    possition[2][1] = 'wp';
-    possition[3][1] = 'wp';
-    possition[4][1] = 'wp';
-    possition[5][1] = 'wp';
-    possition[6][1] = 'wp';
-    possition[7][1] = 'wp';
-    possition[0][6] = 'bp';
-    possition[1][6] = 'bp';
-    possition[2][6] = 'bp';
-    possition[3][6] = 'bp';
-    possition[4][6] = 'bp';
-    possition[5][6] = 'bp';
-    possition[6][6] = 'bp';
-    possition[7][6] = 'bp';
-    possition[0][7] = 'br';
-    possition[1][7] = 'bn';
-    possition[2][7] = 'bb';
-    possition[3][7] = 'bq';
-    possition[4][7] = 'bk';
-    possition[5][7] = 'bb';
-    possition[6][7] = 'bn';
-    possition[7][7] = 'br';
+    const position = new Array(8).fill('').map((x => new Array(8).fill('')));
+
+    for(let i = 0; i < 8; i++) {
+        position[i][1] = 'wp';
+        position[i][6] = 'bp';
+    
+    }
+    position[0][0] = 'wr';
+    position[1][0] = 'wn';
+    position[2][0] = 'wb';
+    position[3][0] = 'wq';
+    position[4][0] = 'wk';
+    position[5][0] = 'wb';
+    position[6][0] = 'wn';
+
+    position[7][0] = 'wr';
+    position[0][7] = 'br';
+    position[1][7] = 'bn';
+    position[2][7] = 'bb';
+    position[3][7] = 'bq';
+    position[4][7] = 'bk';
+    position[5][7] = 'bb';
+    position[6][7] = 'bn';
+    position[7][7] = 'br';
+
+
+
     
 
     
-    console.log(possition);
+    console.log(position);
 
     return <div className="pieces">
-        {possition.map((r, rank) => 
+        {position.map((r, rank) => 
         r.map((f, file) =>
 
-            possition[rank][file]
+            position[file][rank]
 
             ? <Piece
-                key={{rank}+"-"+{file}}
+                key={{rank}+"-"+{}}
                 rank={rank}
                 file={file}
-                piece={possition[rank][file]}
+                piece={position[file][rank]}
             />
 
             : null

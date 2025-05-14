@@ -2,12 +2,13 @@ import Dropdown from 'react-bootstrap/Dropdown';
 import '../Menu/menu.css'
 import DropdownButton from 'react-bootstrap/DropdownButton';
 
+
 function DropdownMenu() {
   return (
     <>
     <div>
     <Dropdown className='DropDown'>
-      <Dropdown.Toggle variant="success" active="diabled" id="dropdown-basic" className='DropDownToggle'>
+      <Dropdown.Toggle variant="success"  id="dropdown-basic" className='DropDownToggle'>
         <i class="bi bi-list menuIcon"   ></i>
       </Dropdown.Toggle>
       <Dropdown.Menu className='DropDownMenu'>

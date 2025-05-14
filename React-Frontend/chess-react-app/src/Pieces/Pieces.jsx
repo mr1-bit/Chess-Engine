@@ -49,19 +49,17 @@ const Pieces = () => {
 
 
         {state.map((r, rank) => 
-        r.map((f, file) =>
-
-            state[file][rank]
-
-            ? <Piece
-                key={{rank}+"-"+{file}}
-                rank={rank}
-                file={file}
-                piece={state[file][rank]}
-            />
-
-            : null
-        ))}
+            r.map((f, file) =>
+                state[file][rank]
+                    ? <Piece
+                        key={`${rank}-${file}`}
+                        rank={rank}
+                        file={file}
+                        piece={state[file][rank]}
+                    />
+                    : null
+            )
+        )}
     </div>
 
 }

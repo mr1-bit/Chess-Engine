@@ -1,0 +1,54 @@
+.addUser{
+	width: 25%;
+	margin: 50px auto;
+	background-color: white;
+	padding: 40px;
+	border-radius: 10px;
+	box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.065);
+	font-family: Arial, Helvetica, sans-serif;
+
+}
+
+.addUserForm .inputGroup{
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+
+}
+
+.addUserForm .inputGroup label{
+	margin-top: 10px;
+}
+
+.addUserForm .inputGroup input{
+	margin-top: 5px;
+	padding: 10px;
+	border-radius: 3px;
+}
+
+.inputGroup button{
+	margin-top: 10px;
+}
+
+.login{
+	margin-top: 25px;
+	text-align: center;
+}
+
+.inputGroup .btn.btn-primary{
+	border-radius: 7px;
+
+}
+
+.login .btn.btn-primary{
+	width: 50%;
+	border-radius: 7px;
+}
+
+.addUser h3{
+	text-align: center;
+	font-weight: bold;
+	color: darkcyan;
+	text-transform: uppercase;
+	text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}

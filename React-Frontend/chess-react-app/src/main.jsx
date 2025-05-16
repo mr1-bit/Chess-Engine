@@ -9,9 +9,7 @@ import { AppProvider } from './Pieces/provider.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <AppProvider>
-         <App />
-    </AppProvider>
-  
+
+    <App />
   </StrictMode>,
 )

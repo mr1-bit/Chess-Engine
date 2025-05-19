@@ -5,6 +5,16 @@
 
 }
 
+/* Override active/focus/show background for the dropdown toggle */
+.dropdown-toggle:focus,
+.dropdown-toggle:active,
+
+.show > .dropdown-toggle {
+  background-color: #f0d9b5 !important; /* replace with your desired color */
+  border-color: #f0d9b5 !important;
+  /* color: #f0d9b5 !important; */
+}
+
 
 .DropDownToggle{
 	background-color: #f0d9b5;
@@ -16,13 +26,6 @@
 	background-color: #f0d9b5;
 }
 
-.DropDownToggle:active{
-	background-color: #f0d9b5 !important;
-}
-
-.DropDownToggle:focus{
-	background-color: #f0d9b5;
-}
 
 
 .DropDown{

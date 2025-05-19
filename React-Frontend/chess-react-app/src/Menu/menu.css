@@ -17,7 +17,7 @@
 }
 
 .DropDownToggle:active{
-	background-color: #f0d9b5 ;
+	background-color: #f0d9b5 !important;
 }
 
 .DropDownToggle:focus{

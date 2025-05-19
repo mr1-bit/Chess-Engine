@@ -1,19 +1,17 @@
-// Example: AppProvider.jsx
 import AppContext from '../context/context';
 import { useReducer } from 'react';
-import { createPosition, copyPosition } from "../Board/Bits/helper/helper.jsx";
+import { initGameState } from '../App/appConstants';
+import { reducer } from '../reducer/reducer';
+
+reducer()
 
 const initialState = {
-  appState: {
-    turn: 'w',
-    position: [{ currentPosition: createPosition()}]
-  },
+  appState: initGameState,
   dispatch: () => {}
 };
 
 export const AppProvider = ({ children }) => {
-  // Replace with your reducer logic if needed
-  const [state, dispatch] = useReducer((s, a) => s, initialState);
+  const [state, dispatch] = useReducer(reducer, initialState);
 
   return (
     <AppContext.Provider value={{ ...state, dispatch }}>

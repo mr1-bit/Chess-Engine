@@ -1,6 +1,7 @@
 import Board from '../Board/Board.jsx'
 
 import "../index.css";
+import AppContext from '../context/context';
 
 
 function Home(){
@@ -8,9 +9,13 @@ function Home(){
 
 	return (
     		<>
-			<div className='BoardContainer'>
-			<Board/>
-			</div>
+
+			{/* <AppContext.Provider value={{}}> */}
+			
+			{/* </AppContext.Provider> */}
+				
+		
+			
 		</>
         		
     		

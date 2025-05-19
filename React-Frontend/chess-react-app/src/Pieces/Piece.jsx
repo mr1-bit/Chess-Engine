@@ -1,4 +1,7 @@
-import { useAppContext} from '../context/context'
+
+import {useAppContext}from '../context/context';
+
+
 
 // context.js or context.tsx
 

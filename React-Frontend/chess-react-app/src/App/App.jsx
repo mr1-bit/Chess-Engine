@@ -10,14 +10,28 @@ import  LoginPage  from '../Pages/login';
 import Layout from '../layout';
 import DropdownMenu from '../Menu/dropdown';
 import Signup from '../Pages/SignUp/SignUp';
+import AppContext from '../context/context';
+import Board from '../Board/Board';
+import { useReducer } from 'react';
+import { reducer } from '../reducer/reducer';
+import { initGameState } from './appConstants';
+import { AppProvider } from '../Pieces/provider';
 
 
 function App() {
+   const [appState, dispatch] = useReducer(reducer, initGameState)
 
+   const providerState = {
+    appState,
+    dispatch
+   }
+    
     return(
 
       <>
-      
+      <AppProvider value={{providerState}}>
+
+  
        <Router>
         <DropdownMenu />
          <Routes>
@@ -28,6 +42,11 @@ function App() {
            </Route>
          </Routes>
        </Router>
+        <div className='BoardContainer'>
+				<Board/>
+				</div>
+       </AppProvider>
+      
       </>
       
 

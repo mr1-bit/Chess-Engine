@@ -11,7 +11,9 @@ function Home(){
     		<>
 
 			{/* <AppContext.Provider value={{}}> */}
-			
+			<div className='BoardContainer'>
+							<Board/>
+							</div>
 			{/* </AppContext.Provider> */}
 				
 		

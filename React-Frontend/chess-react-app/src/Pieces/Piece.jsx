@@ -30,8 +30,8 @@ const Piece = ({ piece, file, rank }) => {
 
         direction.forEach(dir => {
             for (let i = 0; i < 8; i++) {
-               const x = rank + (i * dir[0]);
-               const y = file + (i * dir[1]);
+               const y = rank + (i * dir[0]);
+               const x = file + (i * dir[1]);
                if(currentPosition?.[x]?.[y] === undefined) break;
 
                if(currentPosition[x][y].startsWith(enemy) ){

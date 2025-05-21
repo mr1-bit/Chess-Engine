@@ -42,9 +42,7 @@ function App() {
            </Route>
          </Routes>
        </Router>
-        <div className='BoardContainer'>
-				<Board/>
-				</div>
+    
        </AppProvider>
       
       </>

@@ -1,43 +1,73 @@
 import React from "react"
-import "./SignUp.css";
+import { useState } from 'react';
+import axios from 'axios';
+// import "./loginPage.css";
 import { Link } from "react-router-dom";
 
 function SignUp(){
+
+  const [name, setName] = useState('');
+    const [password, setPassword] = useState('');
+    const [message, setMessage] = useState('');
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        try {
+            const response = await axios.post('http://localhost:3001/register', {
+                name,
+                password
+            });
+
+            if (response.data.success) {
+                setMessage("Account succesvol aangemaakt!");
+            } else {
+                setMessage("Registratie mislukt.");
+            }
+        } catch (error) {
+            console.error("Registratiefout:", error);
+            setMessage("Er is iets misgegaan bij het registreren.");
+        }
+    };
+
+
+
 return(
 		<>
 		<div className="addUser">
 			<h3>Sign Up</h3>
-			<form action="" className="addUserForm">
+			<form action="" onSubmit={handleSubmit} className="addUserForm">
 				<div className="inputGroup">
 					<label htmlFor="name">Name:</label>
 					<input 
 						type="text" 
 						id="name"
+						value={name}
 						placeholder="Enter your Name"
 						autoComplete="off"
+						onChange={(e) => setName(e.target.value)}
+						required
 					/>
-					<label htmlFor="email">Email:</label>
-					<input 
-						type="email" 
-						id="email"
-						placeholder="Enter your Email"
-						autoComplete="off"
-					/>
+				
 					<label htmlFor="name">Password:</label>
 					<input 
 						type="Password" 
 						id="Password"
+						value={password}
+						onChange={(e) => setPassword(e.target.value)}
 						placeholder="Enter password"
 						autoComplete="off"
+						required
 					/>
-					<button type="submit" class="btn btn-success">
+					<button type="submit" className="btn btn-success">
 						Sign Up	
 					</button>
 				</div>
 			</form>
+			{message && <p>{message}</p>}
 			<div className="login">
 				<p>Already have an account? </p>
-				<Link to="/login" type="submit" class="btn btn-primary">
+				<Link to="/login" type="submit" className="btn btn-primary">
 					Login	
 				</Link>
 			</div>

@@ -1,39 +1,69 @@
 import React from "react"
+import { useState } from 'react';
+import axios from 'axios';
 import "./loginPage.css";
 import { Link } from "react-router-dom";
 
 function Login(){
+
+	const [name, setName] = useState('');
+	const [password, setPassword] = useState('');
+	const [message, setMessage] = useState('');
+
+	const handleSubmit = async (e) => {
+		e.preventDefault();
+		try {
+			const response = await axios.post('http://localhost:3001/login', {
+				name,
+				password
+			});
+
+			if (response.data.success) {
+				setMessage("Ingelogd als: " + response.data.user.email);
+				// eventueel doorverwijzen naar een andere pagina
+			}
+		} catch (error) {
+			console.error(error);
+			setMessage("Fout: " + (error.response || "Server niet bereikbaar"));
+		}
+	};
 return(
 		<>
 		<div className="addUser">
 			<h3>Sign in</h3>
-			<form action="" className="addUserForm">
+			<form action="" onSubmit={handleSubmit} className="addUserForm">
 				<div className="inputGroup">
-				
-					<label htmlFor="email">Email:</label>
+					<label htmlFor="Name">Name:</label>
 					<input 
-						type="email" 
-						id="email"
-						placeholder="Enter your Email"
+						type="text" 
+						id="Name"
+						value={name}
+						onChange={(e) => setName(e.target.value)}
+						placeholder="Enter your Name"
 						autoComplete="off"
+						required
 					/>
 					<label htmlFor="name">Password:</label>
 					<input 
-						type="Password" 
-						id="Password"
+						type="password" 
+						id="password"
+						value={password}
+						onChange={(e) => setPassword(e.target.value)}
 						placeholder="Enter password"
 						autoComplete="off"
+						required
 					/>
-					<button type="submit" class="btn btn-primary">
+					<button type="submit" className="btn btn-primary">
 						Login
 					</button>
 				</div>
 			</form>
 			<div className="login">
 				<p>Dont have an account </p>
-				<Link to="/signup" type="submit" class="btn btn-primary">
+				<Link to="/signup" type="submit" className="btn btn-primary">
 					Sign up	
 				</Link>
+				<p>{message}</p>
 			</div>
 		</div>
 

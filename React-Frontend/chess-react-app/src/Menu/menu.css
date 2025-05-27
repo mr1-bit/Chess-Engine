@@ -8,11 +8,10 @@
 /* Override active/focus/show background for the dropdown toggle */
 .dropdown-toggle:focus,
 .dropdown-toggle:active,
-
 .show > .dropdown-toggle {
-  background-color: #f0d9b5 !important; /* replace with your desired color */
+  background-color: #f0d9b5 !important; 
   border-color: #f0d9b5 !important;
-  /* color: #f0d9b5 !important; */
+
 }
 
 

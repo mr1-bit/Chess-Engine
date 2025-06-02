@@ -19,55 +19,56 @@ function Login(){
 			});
 
 			if (response.data.success) {
-				setMessage("Ingelogd als: " + response.data.user.email);
+				setMessage("Ingelogd als: " + response.data.user.name);
 				// eventueel doorverwijzen naar een andere pagina
+				localStorage.setItem('token', response.data.token);
 			}
 		} catch (error) {
 			console.error(error);
 			setMessage("Fout: " + (error.response || "Server niet bereikbaar"));
 		}
 	};
-return(
-		<>
-		<div className="addUser">
-			<h3>Sign in</h3>
-			<form action="" onSubmit={handleSubmit} className="addUserForm">
-				<div className="inputGroup">
-					<label htmlFor="Name">Name:</label>
-					<input 
-						type="text" 
-						id="Name"
-						value={name}
-						onChange={(e) => setName(e.target.value)}
-						placeholder="Enter your Name"
-						autoComplete="off"
-						required
-					/>
-					<label htmlFor="name">Password:</label>
-					<input 
-						type="password" 
-						id="password"
-						value={password}
-						onChange={(e) => setPassword(e.target.value)}
-						placeholder="Enter password"
-						autoComplete="off"
-						required
-					/>
-					<button type="submit" className="btn btn-primary">
-						Login
-					</button>
+	return(
+			<>
+			<div className="addUser">
+				<h3>Sign in</h3>
+				<form action="" onSubmit={handleSubmit} className="addUserForm">
+					<div className="inputGroup">
+						<label htmlFor="Name">Name:</label>
+						<input 
+							type="text" 
+							id="Name"
+							value={name}
+							onChange={(e) => setName(e.target.value)}
+							placeholder="Enter your Name"
+							autoComplete="off"
+							required
+						/>
+						<label htmlFor="name">Password:</label>
+						<input 
+							type="password" 
+							id="password"
+							value={password}
+							onChange={(e) => setPassword(e.target.value)}
+							placeholder="Enter password"
+							autoComplete="off"
+							required
+						/>
+						<button type="submit" className="btn btn-primary">
+							Login
+						</button>
+					</div>
+				</form>
+				<div className="login">
+					<p>Dont have an account </p>
+					<Link to="/signup" type="submit" className="btn btn-primary">
+						Sign up	
+					</Link>
+					<p>{message}</p>
 				</div>
-			</form>
-			<div className="login">
-				<p>Dont have an account </p>
-				<Link to="/signup" type="submit" className="btn btn-primary">
-					Sign up	
-				</Link>
-				<p>{message}</p>
 			</div>
-		</div>
 
-		</>
+			</>
 	)
 
 }

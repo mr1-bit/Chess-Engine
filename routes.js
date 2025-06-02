@@ -5,6 +5,10 @@ const bodyParser = require('body-parser'); // body-parser is een middleware
 
 const cors = require('cors');
 
+const jwt = require('jsonwebtoken');
+require('dotenv').config();
+const JWT_SECRET = 'your_secret_key'; 
+
 
 module.exports = function (app) {
 
@@ -15,8 +19,17 @@ module.exports = function (app) {
     app.use(bodyParser.urlencoded({ extended: false }))
 
 
+function authenticateToken(req, res, next) {
+    const authHeader = req.headers['authorization'];
+    const token = authHeader && authHeader.split(' ')[1];
+    if (!token) return res.status(401).send({ success: false, message: "Geen token" });
 
-
+    jwt.verify(token, JWT_SECRET, (err, user) => {
+        if (err) return res.status(403).send({ success: false, message: "Ongeldige token" });
+        req.user = user;
+        next();
+    });
+}
 
 
     app.post('/login', function (req, res) {
@@ -42,11 +55,17 @@ module.exports = function (app) {
                 return res.status(401).send({ success: false, message: "Naam of wachtwoord fout" });
             }
 
-            // Wachtwoord klopt
+            
+            const token = jwt.sign(
+                { id: user.id, name: user.name },
+                JWT_SECRET,
+                { expiresIn: '1h' }
+            );
             res.send({
                 success: true,
                 message: "Ingelogd",
-                user: { id: user.id, name: user.name } // stuur geen wachtwoord terug
+                user: { id: user.id, name: user.name } 
+                
             });
         });
     });
@@ -72,6 +91,11 @@ module.exports = function (app) {
             res.status(500).send({ success: false, message: "Server fout" });
         }
     });
+
+     app.get('/protected', authenticateToken, (req, res) => {
+        res.send({ message: "Toegang toegestaan", user: req.user });
+    });
+
 
 
     // app.post('/bieren/create', function (req, res) {

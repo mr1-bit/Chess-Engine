@@ -1,6 +1,13 @@
 import { createPosition } from "../Board/Bits/helper/helper";
 
+
+
 export const initGameState = {
-    position: [{ currentPosition: createPosition() }],
-    turn: 'w'
+    position : [createPosition()],
+    turn : 'w',
+   
 }
+// export const initialGameState = {
+//   position: Array(8).fill(null).map(() => Array(8).fill('')),
+//   turn: 'w'
+// };

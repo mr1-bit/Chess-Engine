@@ -31,6 +31,31 @@ function authenticateToken(req, res, next) {
     });
 }
 
+function requireAdmin(req, res, next) {
+    const userId = req.user.id;
+    const sql = 'SELECT is_admin FROM accounts WHERE id = ?';
+    conn_db.query(sql, [userId], (err, results) => {
+        if (err || results.length === 0) {
+            return res.status(403).send({ success: false, message: "Geen toegang" });
+        }
+        if (!results[0].is_admin) {
+            return res.status(403).send({ success: false, message: "Geen admin rechten" });
+        }
+        next();
+    });
+}
+
+app.post('/admin/update-user', authenticateToken, requireAdmin, (req, res) => {
+    const { userId, wins, losses } = req.body;
+    const sql = 'UPDATE accounts SET wins = ?, losses = ? WHERE id = ?';
+    conn_db.query(sql, [wins, losses, userId], (err, result) => {
+        if (err) {
+            return res.status(500).send({ success: false, message: "DB fout" });
+        }
+        res.send({ success: true, message: "Gebruiker bijgewerkt" });
+    });
+});
+
 
     app.post('/login', function (req, res) {
         const { name, password } = req.body;
@@ -102,7 +127,7 @@ function authenticateToken(req, res, next) {
     app.get('/profile', authenticateToken, (req, res) => {
         const userId = req.user.id;
         // Adjust column names if needed (e.g., games_won, games_lost)
-        const sql = 'SELECT name, wins, losses FROM accounts WHERE id = ?';
+        const sql = 'SELECT name, wins, losses, is_admin FROM accounts WHERE id = ?';
         conn_db.query(sql, [userId], (err, results) => {
             if (err) {
                 return res.status(500).send({ success: false, message: "Serverfout" });

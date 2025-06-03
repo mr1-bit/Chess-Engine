@@ -12,6 +12,8 @@ import Board from '../Board/Board';
 import { useReducer } from 'react';
 import { reducer } from '../reducer/reducer';
 import { initGameState } from './appConstants';
+import AdminPanel from "../Pages/AdminPanel";
+
 
 function App() {
   const [appState, dispatch] = useReducer(reducer, initGameState);
@@ -27,6 +29,7 @@ function App() {
             <Route path="/Login" element={<LoginPage />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/admin" element={<AdminPanel />} />
           </Route>
         </Routes>
       </Router>

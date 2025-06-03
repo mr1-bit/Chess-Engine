@@ -31,11 +31,14 @@ function Profile() {
     if (!profile) return <div>Loading...</div>;
 
     return (
-        <div className="profile-container">
-            <h3>Profiel</h3>
-            <p><b>Naam:</b> {profile.name}</p>
-            <p><b>Gewonnen:</b> {profile.wins}</p>
-            <p><b>Verloren:</b> {profile.losses}</p>
+        <div className="addUser" id="profile-container">
+            <h3>Profile</h3>
+            <p><b>Name:</b> {profile.name}</p>
+            <p><b>Wins:</b> {profile.wins}</p>
+            <p><b>Losses:</b> {profile.losses}</p>
+		  <p><b>Games Played:</b> {profile.wins + profile.losses}</p>
+		  <p><b>Win Rate:</b> {profile.wins + profile.losses > 0 ? ((profile.wins / (profile.wins + profile.losses)) * 100).toFixed(2) + '%' : 'N/A'}</p>
+		  <p><b>Loss Rate:</b> {profile.wins + profile.losses > 0 ? ((profile.losses / (profile.wins + profile.losses)) * 100).toFixed(2) + '%' : 'N/A'}</p>
         </div>
     );
 }

@@ -64,8 +64,8 @@ function authenticateToken(req, res, next) {
             res.send({
                 success: true,
                 message: "Ingelogd",
-                user: { id: user.id, name: user.name } 
-                
+                user: { id: user.id, name: user.name },
+                token
             });
         });
     });
@@ -95,6 +95,25 @@ function authenticateToken(req, res, next) {
      app.get('/protected', authenticateToken, (req, res) => {
         res.send({ message: "Toegang toegestaan", user: req.user });
     });
+
+
+
+
+    app.get('/profile', authenticateToken, (req, res) => {
+        const userId = req.user.id;
+        // Adjust column names if needed (e.g., games_won, games_lost)
+        const sql = 'SELECT name, wins, losses FROM accounts WHERE id = ?';
+        conn_db.query(sql, [userId], (err, results) => {
+            if (err) {
+                return res.status(500).send({ success: false, message: "Serverfout" });
+            }
+            if (results.length === 0) {
+                return res.status(404).send({ success: false, message: "Gebruiker niet gevonden" });
+            }
+            res.send({ success: true, profile: results[0] });
+        });
+    });
+
 
 
 

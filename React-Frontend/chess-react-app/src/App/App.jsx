@@ -3,6 +3,7 @@ import './App.css';
 import '../index.css';
 import Home from '../Pages/home';
 import LoginPage from '../Pages/login';
+import Profile from '../Pages/profile';
 import Layout from '../layout';
 import DropdownMenu from '../Menu/dropdown';
 import Signup from '../Pages/SignUp/SignUp';
@@ -25,6 +26,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/Login" element={<LoginPage />} />
             <Route path="/signup" element={<Signup />} />
+            <Route path="/profile" element={<Profile />} />
           </Route>
         </Routes>
       </Router>

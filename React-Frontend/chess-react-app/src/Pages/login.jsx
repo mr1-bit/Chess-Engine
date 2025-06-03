@@ -2,13 +2,14 @@ import React from "react"
 import { useState } from 'react';
 import axios from 'axios';
 import "./loginPage.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function Login(){
 
 	const [name, setName] = useState('');
 	const [password, setPassword] = useState('');
 	const [message, setMessage] = useState('');
+	const navigate = useNavigate();
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
@@ -22,11 +23,13 @@ function Login(){
 				setMessage("Ingelogd als: " + response.data.user.name);
 				// eventueel doorverwijzen naar een andere pagina
 				localStorage.setItem('token', response.data.token);
+				navigate('/');
 			}
 		} catch (error) {
 			console.error(error);
-			setMessage("Fout: " + (error.response || "Server niet bereikbaar"));
+			setMessage("Fout: " + error.response?.data?.message || "Er is iets misgegaan.");
 		}
+		
 	};
 	return(
 			<>

@@ -1,3 +1,4 @@
+import "./profile.css";
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -30,7 +31,7 @@ function Profile() {
     if (!profile) return <div>Loading...</div>;
 
     return (
-        <div className="addUser">
+        <div className="profile-container">
             <h3>Profiel</h3>
             <p><b>Naam:</b> {profile.name}</p>
             <p><b>Gewonnen:</b> {profile.wins}</p>

@@ -32,6 +32,13 @@
 	
 }
 
+.dropdown-toggle:focus, .DropDownToggle:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: #f0d9b5 !important; /* or your preferred color */
+  background-color: #f0d9b5 !important;
+}
+
 .DropDownItem{
 	text-decoration: none;
 	color: black;

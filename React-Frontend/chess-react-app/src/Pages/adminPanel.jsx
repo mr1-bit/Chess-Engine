@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
 function AdminPanel() {
-    const [userId, setUserId] = useState('');
+    const [name, setName] = useState('');
     const [wins, setWins] = useState('');
     const [losses, setLosses] = useState('');
     const [message, setMessage] = useState('');
@@ -29,15 +29,19 @@ function AdminPanel() {
 
     if (isAdmin === null) return <div>Loading...</div>;
 
-    const handleUpdate = async (e) => {
+    const handleUpdate = async (e, mode) => {
         e.preventDefault();
         try {
             const token = localStorage.getItem('token');
-            const response = await axios.post('http://localhost:3001/admin/update-user', {
-                userId, wins, losses
-            }, {
-                headers: { Authorization: `Bearer ${token}` }
-            });
+            const endpoint = 
+		  mode ==="add"
+		 	? "http://localhost:3001/admin/add-user-stats"
+               : "http://localhost:3001/admin/update-user";
+            const response = await axios.post(
+                endpoint,
+                { name, wins, losses },
+                { headers: { Authorization: `Bearer ${token}` } }
+            );
             setMessage(response.data.message);
         } catch (err) {
             setMessage("Fout bij bijwerken gebruiker");
@@ -49,13 +53,26 @@ function AdminPanel() {
             <h3>Admin Panel</h3>
             <form onSubmit={handleUpdate} className="addUserForm">
                 <div className="inputGroup">
-                    <label>User ID:</label>
-                    <input value={userId} onChange={e => setUserId(e.target.value)} required />
+                    <label>user name:</label>
+                    <input value={name} onChange={e => setName(e.target.value)} required />
                     <label>Wins:</label>
                     <input value={wins} onChange={e => setWins(e.target.value)} required />
                     <label>Losses:</label>
                     <input value={losses} onChange={e => setLosses(e.target.value)} required />
-                    <button type="submit" className="btn btn-success">Update</button>
+                    <button
+                        type="button"
+                        className="btn btn-success"
+                        onClick={e => handleUpdate(e, "set")}
+                    >
+                        Set values
+                    </button>
+                    <button
+                        type="button"
+                        className="btn btn-primary"
+                        onClick={e => handleUpdate(e, "add")}
+                    >
+                        Add values
+                    </button>
                 </div>
             </form>
             {message && <p>{message}</p>}

@@ -38,7 +38,7 @@ function Profile() {
             <p><b>Losses:</b> {profile.losses}</p>
 		  <p><b>Games Played:</b> {profile.wins + profile.losses}</p>
 		  <p><b>Win Rate:</b> {profile.wins + profile.losses > 0 ? ((profile.wins / (profile.wins + profile.losses)) * 100).toFixed(2) + '%' : 'N/A'}</p>
-		  <p><b>Loss Rate:</b> {profile.wins + profile.losses > 0 ? ((profile.losses / (profile.wins + profile.losses)) * 100).toFixed(2) + '%' : 'N/A'}</p>
+		  
         </div>
     );
 }

@@ -1,7 +1,7 @@
 import React from "react"
 import { useState } from 'react';
 import axios from 'axios';
-// import "./loginPage.css";
+import "./SignUp.css";
 import { Link } from "react-router-dom";
 
 function SignUp(){

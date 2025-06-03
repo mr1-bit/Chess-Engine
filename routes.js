@@ -46,9 +46,9 @@ function requireAdmin(req, res, next) {
 }
 
 app.post('/admin/update-user', authenticateToken, requireAdmin, (req, res) => {
-    const { userId, wins, losses } = req.body;
-    const sql = 'UPDATE accounts SET wins = ?, losses = ? WHERE id = ?';
-    conn_db.query(sql, [wins, losses, userId], (err, result) => {
+    const { name, wins, losses } = req.body;
+    const sql = 'UPDATE accounts SET wins = ?, losses = ? WHERE name = ?';
+    conn_db.query(sql, [wins, losses, name], (err, result) => {
         if (err) {
             return res.status(500).send({ success: false, message: "DB fout" });
         }
@@ -139,6 +139,17 @@ app.post('/admin/update-user', authenticateToken, requireAdmin, (req, res) => {
         });
     });
 
+
+    app.post('/admin/add-user-stats', authenticateToken, requireAdmin, (req, res) => {
+        const { name, wins, losses } = req.body;
+        const sql = 'UPDATE accounts SET wins = wins + ?, losses = losses + ? WHERE name = ?';
+        conn_db.query(sql, [parseInt(wins, 10), parseInt(losses, 10), name], (err, result) => {
+            if (err) {
+                return res.status(500).send({ success: false, message: "DB fout" });
+            }
+            res.send({ success: true, message: "Gebruiker bijgewerkt" });
+        });
+    });
 
 
 

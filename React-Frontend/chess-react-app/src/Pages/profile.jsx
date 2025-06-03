@@ -33,8 +33,8 @@ function Profile() {
         <div className="addUser">
             <h3>Profiel</h3>
             <p><b>Naam:</b> {profile.name}</p>
-            <p><b>Gewonnen:</b> {profile.games_won}</p>
-            <p><b>Verloren:</b> {profile.games_lost}</p>
+            <p><b>Gewonnen:</b> {profile.wins}</p>
+            <p><b>Verloren:</b> {profile.losses}</p>
         </div>
     );
 }

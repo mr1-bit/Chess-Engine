@@ -1,7 +1,7 @@
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
 import '../index.css';
-import Home from '../Pages/home';
+import Home from '../pages/home';
 import LoginPage from '../Pages/login';
 import Profile from '../Pages/profile';
 import Layout from '../layout';

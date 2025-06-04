@@ -4,6 +4,7 @@ import axios from "axios";
 
 function AdminPanel() {
     const [name, setName] = useState('');
+    const [rating, setRating] = useState('');
     const [wins, setWins] = useState('');
     const [losses, setLosses] = useState('');
     const [message, setMessage] = useState('');
@@ -31,6 +32,11 @@ function AdminPanel() {
 
     const handleUpdate = async (e, mode) => {
         e.preventDefault();
+        if (!name.trim()) {
+            setMessage("Error: user name is empty.");
+            return;
+        }
+
         try {
             const token = localStorage.getItem('token');
             const endpoint = 
@@ -39,7 +45,7 @@ function AdminPanel() {
                : "http://localhost:3001/admin/update-user";
             const response = await axios.post(
                 endpoint,
-                { name, wins, losses },
+                { name, rating, wins, losses },
                 { headers: { Authorization: `Bearer ${token}` } }
             );
             setMessage(response.data.message);
@@ -55,10 +61,12 @@ function AdminPanel() {
                 <div className="inputGroup">
                     <label>user name:</label>
                     <input value={name} onChange={e => setName(e.target.value)} required />
+                    <label>Rating:</label>
+                    <input value={rating} onChange={e => setRating(e.target.value)} placeholder="0" />
                     <label>Wins:</label>
-                    <input value={wins} onChange={e => setWins(e.target.value)} required />
+                    <input value={wins} onChange={e => setWins(e.target.value)} placeholder="0" />
                     <label>Losses:</label>
-                    <input value={losses} onChange={e => setLosses(e.target.value)} required />
+                    <input value={losses} onChange={e => setLosses(e.target.value)} placeholder="0" />
                     <button
                         type="button"
                         className="btn btn-success"

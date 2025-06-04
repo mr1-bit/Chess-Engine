@@ -34,6 +34,7 @@ function Profile() {
         <div className="addUser" id="profile-container">
             <h3>Profile</h3>
             <p><b>Name:</b> {profile.name}</p>
+            <p><b>rating:</b> {profile.rating}</p>
             <p><b>Wins:</b> {profile.wins}</p>
             <p><b>Losses:</b> {profile.losses}</p>
 		  <p><b>Games Played:</b> {profile.wins + profile.losses}</p>

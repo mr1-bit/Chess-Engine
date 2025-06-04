@@ -15,7 +15,7 @@ module.exports = function (app) {
     const bcrypt = require('bcrypt');
     const saltRounds = 10;
     app.use(cors());
-    app.use(bodyParser.json()) // voor POST-requests
+    app.use(bodyParser.json());
     app.use(bodyParser.urlencoded({ extended: false }))
 
 
@@ -44,17 +44,6 @@ function requireAdmin(req, res, next) {
         next();
     });
 }
-
-app.post('/admin/update-user', authenticateToken, requireAdmin, (req, res) => {
-    const { name, wins, losses } = req.body;
-    const sql = 'UPDATE accounts SET wins = ?, losses = ? WHERE name = ?';
-    conn_db.query(sql, [wins, losses, name], (err, result) => {
-        if (err) {
-            return res.status(500).send({ success: false, message: "DB fout" });
-        }
-        res.send({ success: true, message: "Gebruiker bijgewerkt" });
-    });
-});
 
 
     app.post('/login', function (req, res) {
@@ -126,8 +115,8 @@ app.post('/admin/update-user', authenticateToken, requireAdmin, (req, res) => {
 
     app.get('/profile', authenticateToken, (req, res) => {
         const userId = req.user.id;
-        // Adjust column names if needed (e.g., games_won, games_lost)
-        const sql = 'SELECT name, wins, losses, is_admin FROM accounts WHERE id = ?';
+        
+        const sql = 'SELECT name, rating, wins, losses, is_admin FROM accounts WHERE id = ?';
         conn_db.query(sql, [userId], (err, results) => {
             if (err) {
                 return res.status(500).send({ success: false, message: "Serverfout" });
@@ -141,9 +130,17 @@ app.post('/admin/update-user', authenticateToken, requireAdmin, (req, res) => {
 
 
     app.post('/admin/add-user-stats', authenticateToken, requireAdmin, (req, res) => {
-        const { name, wins, losses } = req.body;
-        const sql = 'UPDATE accounts SET wins = wins + ?, losses = losses + ? WHERE name = ?';
-        conn_db.query(sql, [parseInt(wins, 10), parseInt(losses, 10), name], (err, result) => {
+        const { name, rating, wins, losses } = req.body;
+        const sql = 'UPDATE accounts SET  rating = rating + ?, wins = wins + ?, losses = losses + ? WHERE name = ?';
+        conn_db.query(
+            sql, 
+            [
+                parseInt(rating, 10)|| 0,
+                parseInt(wins, 10) || 0,
+                parseInt(losses, 10)||0,
+                name
+            ], 
+            (err, result) => {
             if (err) {
                 return res.status(500).send({ success: false, message: "DB fout" });
             }
@@ -151,6 +148,25 @@ app.post('/admin/update-user', authenticateToken, requireAdmin, (req, res) => {
         });
     });
 
+
+app.post('/admin/update-user', authenticateToken, requireAdmin, (req, res) => {
+    const { name, rating, wins, losses } = req.body;
+    const sql = 'UPDATE accounts SET rating = ?, wins = ?, losses = ? WHERE name = ?';
+    conn_db.query(
+        sql, 
+        [
+            parseInt(rating, 10)|| 0,
+            parseInt(wins, 10) || 0,
+            parseInt(losses, 10)||0,
+            name
+        ], 
+        (err, result) => {
+        if (err) {
+            return res.status(500).send({ success: false, message: "DB fout" });
+        }
+        res.send({ success: true, message: "Gebruiker bijgewerkt" });
+    });
+});
 
 
 

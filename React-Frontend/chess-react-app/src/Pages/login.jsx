@@ -21,8 +21,8 @@ function Login(){
 
 			if (response.data.success) {
 				setMessage("Ingelogd als: " + response.data.user.name);
-				// eventueel doorverwijzen naar een andere pagina
 				localStorage.setItem('token', response.data.token);
+				window.dispatchEvent(new Event('storage'));
 				navigate('/');
 			}
 		} catch (error) {

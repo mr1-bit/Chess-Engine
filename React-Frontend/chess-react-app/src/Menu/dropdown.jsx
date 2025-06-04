@@ -25,7 +25,7 @@ function DropdownMenu() {
 
   useEffect(() => {
     setLoggedIn(!!localStorage.getItem('token'));
-    // Listen for storage changes (optional, for multi-tab support)
+    
     const handler = () => setLoggedIn(!!localStorage.getItem('token'));
     window.addEventListener('storage', handler);
     return () => window.removeEventListener('storage', handler);
@@ -33,7 +33,9 @@ function DropdownMenu() {
 
   const handleLogout = () => {
     localStorage.removeItem('token');
+    window.dispatchEvent(new Event('storage'));
     setLoggedIn(false);
+    setIsAdmin(false); 
     navigate('/login');
   };
 

@@ -1,9 +1,9 @@
 
-
+import { actionTypes } from "./actionTypes"
 export const makeNewMove = ({newPosition}) => {
     // console.log("makeNewMove", newPosition);
     return{
-        type : "NEW_MOVE",
+        type : actionTypes.NEW_MOVE,
         payload : {newPosition},
         // position: {newPosition}
     }

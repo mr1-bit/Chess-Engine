@@ -18,8 +18,8 @@ const Board = () => {
   };
   const ranks = Array(8).fill().map((x, i) => 8 - i);
   const files = Array(8).fill().map((x, i) => i + 1);
-  console.log(ranks);
-  console.log(files);
+  // console.log(ranks);
+  // console.log(files);
 
   return (
     <div className="board">

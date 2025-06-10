@@ -17,7 +17,7 @@ import AdminPanel from "../Pages/AdminPanel";
 
 function App() {
   const [appState, dispatch] = useReducer(reducer, initGameState);
-  console.log(appState)
+  // console.log(appState)
 
   return (
     <AppContext.Provider value={{ appState, dispatch }}>

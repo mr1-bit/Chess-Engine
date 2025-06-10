@@ -6,8 +6,11 @@ import { createPosition } from '../Board/Bits/helper/helper';
 
 const Piece = ({ piece, file, rank }) => {
   const { appState, dispatch } = useAppContext();
+  const {turn, position} = appState
 
-  const currentPosition = appState.position[appState.position.length-1]
+  const currentPosition = position[position.length-1]
+
+  // console.log("test pos", currentPosition)
  
 
   const getMoves = () => {
@@ -31,10 +34,10 @@ const Piece = ({ piece, file, rank }) => {
 
         const target = currentPosition[x][y];
         if (target.startsWith(us)) break;
+      
+        if (target.startsWith(enemy)) break;
 
         moves.push([x, y]);
-
-        if (target.startsWith(enemy)) break;
       }
     });
 
@@ -49,9 +52,9 @@ const Piece = ({ piece, file, rank }) => {
       event.target.style.display = 'none';
     }, 0);
 
-    if (appState.turn === piece[0]) {
+    if (turn === piece[0]) {
       const candidateMoves = getMoves();
-      console.log(candidateMoves);
+      console.log("candidateMoves ", candidateMoves);
     }
   };
   const onSomeUserAction = () => {

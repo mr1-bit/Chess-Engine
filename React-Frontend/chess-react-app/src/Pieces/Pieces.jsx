@@ -11,13 +11,13 @@ const Pieces = () => {
 
     const {appState, dispatch} = useAppContext()
      
-    console.log("state", appState)
+    // console.log("state", appState)
   
    const currentPosition = appState.position[appState.position.length -1];
-    console.log("current pos2", currentPosition)
+    // console.log("current pos2", currentPosition)
 
     const calculatePos = event => {
-        console.log(ref.current.getBoundingClientRect());
+        // console.log(ref.current.getBoundingClientRect());
         const {width, left, top} = ref.current.getBoundingClientRect();
         const size = width / 8;
         const y = Math.floor((event.clientX - left) / size);
@@ -36,19 +36,18 @@ const Pieces = () => {
         const [piece, rank, file] = data.split(', ');
         
         console.log(piece, file, rank);
+        
         newPosition[rank][file] = '';
 
         newPosition[y][x] = piece;
 
-        console.log("newpos", newPosition)
+        // console.log("newpos", newPosition)
 
-
-       dispatch(makeNewMove({newPosition}));
-    
+       dispatch(makeNewMove({newPosition})); 
    
     };
     const onDragOver = (event) => event.preventDefault();
-    console.log("current pos", currentPosition)
+    // console.log("current pos", currentPosition)
    
  return <div className="pieces"
     ref={ref}

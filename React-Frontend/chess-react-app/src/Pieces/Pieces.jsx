@@ -7,6 +7,11 @@ import { makeNewMove } from "../reducer/actions/move.jsx";
 
 const Pieces = () => {
 
+    const toChessNotation = (rank, file) => {
+        const files = "abcdefgh";
+        return files[file] + (rank + 1);
+    };
+
     const ref = useRef();
 
     const {appState, dispatch} = useAppContext()
@@ -43,7 +48,11 @@ const Pieces = () => {
 
         // console.log("newpos", newPosition)
 
-       dispatch(makeNewMove({newPosition})); 
+        const from = toChessNotation(Number(file), Number(rank));
+        const to = toChessNotation(x, y);
+        const move = `${from}-${to}`;
+
+       dispatch(makeNewMove({newPosition, move, piece})); 
    
     };
     const onDragOver = (event) => event.preventDefault();

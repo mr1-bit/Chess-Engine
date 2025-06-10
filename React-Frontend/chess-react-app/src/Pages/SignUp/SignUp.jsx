@@ -1,5 +1,6 @@
 import React from "react"
 import { useState } from 'react';
+import api from "../../api/axiosInstance";
 import axios from 'axios';
 import "./SignUp.css";
 import { Link } from "react-router-dom";
@@ -14,7 +15,7 @@ function SignUp(){
         e.preventDefault();
 
         try {
-            const response = await axios.post('http://localhost:3001/register', {
+            const response = await api.post('http://localhost:3001/register', {
                 name,
                 password
             });

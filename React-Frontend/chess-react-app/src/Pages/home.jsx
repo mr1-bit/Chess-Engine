@@ -16,7 +16,10 @@ function Home(){
 							<Board/>
 			</div>
 			{/* </AppContext.Provider> */}
-		<MoveHistory/>		
+			<div className='MoveHistoryContainer'>
+				<MoveHistory/>	
+			</div>
+			
 		
 		</div>
 		</>

@@ -61,6 +61,14 @@ function MoveHistory() {
                     ))}
                 </tbody>
             </table>
+            <div className="move-history-controls">
+                <button onMouseUp={e => e.currentTarget.blur()}> 
+                    <i className="bi bi-arrow-left"></i>
+                </button>
+                <button onMouseUp={e => e.currentTarget.blur()}> 
+                    <i className="bi bi-arrow-right"></i>
+                </button>
+            </div>
         </div>
     );
 }

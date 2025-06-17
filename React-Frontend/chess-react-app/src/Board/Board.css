@@ -24,3 +24,28 @@
 .tile--dark {
     background-color: #b58863;;
 }
+
+.highlight::after {
+    content: '';
+    display: block;
+    position: absolute;
+    width: calc(.5*var(--tile-size));
+    height: calc(.5*var(--tile-size));
+    background: var(--highlight);
+    border-radius: 50%;
+    left: 3%;
+    
+    align-items: center;
+   
+}
+.attacking:after {
+    display: block;
+    position: absolute;
+    content: '';
+    border: 6px solid var(--highlight);
+    width : calc(var(--tile-size) - 12px);
+    height : calc(var(--tile-size) - 12px);
+    border-radius: 50%;
+    left: 0;
+    top: 0;
+}

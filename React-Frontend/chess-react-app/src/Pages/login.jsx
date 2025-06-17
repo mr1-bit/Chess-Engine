@@ -1,5 +1,6 @@
 import React from "react"
 import { useState } from 'react';
+import api from "../api/axiosInstance";
 import axios from 'axios';
 import "./loginPage.css";
 import { Link, useNavigate } from "react-router-dom";
@@ -14,7 +15,7 @@ function Login(){
 	const handleSubmit = async (e) => {
 		e.preventDefault();
 		try {
-			const response = await axios.post('http://localhost:3001/login', {
+			const response = await api.post('http://localhost:3001/login', {
 				name,
 				password
 			});

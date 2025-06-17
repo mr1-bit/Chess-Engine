@@ -1,0 +1,70 @@
+.move-history{
+	margin-left: 5px;
+	display: flex;
+	flex-direction: column;
+	margin-top: 30px;
+	border-radius: 3px;
+	height: 800px;
+	width: 350px;
+	background-color: #d2b08e ;
+	font-family:Arial, Helvetica, sans-serif;
+	overflow-y: auto;
+}
+
+.move-history table tbody tr:nth-child(even) {
+    background-color: #b58863; 
+}
+.move-history table tbody tr:nth-child(odd) {
+    background-color: #f0d9b5; 
+}
+
+.move-history table {
+	flex: 1 1 auto;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.move-history th, .move-history td {
+    border-bottom: 1px solid #b58863; /* or any color you like for the line */
+    padding: 6px 8px;
+}
+
+.move-history tr:last-child td {
+    border-bottom: none; /* Remove border from last row if you want */
+}
+
+.move-history-controls {
+    flex-shrink: 0;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    
+   
+}
+
+.move-history-controls button {
+	margin: 0px;
+	padding: 8px 24px;
+	border: none;
+	width: 100%;
+	font-family: inherit;
+	background-color: #b58863;
+	color: white;
+
+	
+}
+
+
+.move-history-controls button:hover,
+.move-history-controls button:focus {
+    background-color: #d2b08e;
+    color: #202020;
+    outline: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+
+.move-history-controls button:active {
+    background-color: #a0765b; /* darker shade for click */
+    color: #fff;
+}

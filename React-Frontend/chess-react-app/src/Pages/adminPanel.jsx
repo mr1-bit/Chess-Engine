@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import api from "../api/axiosInstance";
 import axios from "axios";
 
 function AdminPanel() {
@@ -17,7 +18,7 @@ function AdminPanel() {
             navigate('/login');
             return;
         }
-        axios.get('http://localhost:3001/profile', {
+        api.get('http://localhost:3001/profile', {
             headers: { Authorization: `Bearer ${token}` }
         }).then(res => {
             if (res.data.profile.is_admin !== 1) {
@@ -43,7 +44,7 @@ function AdminPanel() {
 		  mode ==="add"
 		 	? "http://localhost:3001/admin/add-user-stats"
                : "http://localhost:3001/admin/update-user";
-            const response = await axios.post(
+            const response = await api.post(
                 endpoint,
                 { name, rating, wins, losses },
                 { headers: { Authorization: `Bearer ${token}` } }

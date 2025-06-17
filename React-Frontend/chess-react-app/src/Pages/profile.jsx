@@ -1,5 +1,6 @@
 import "./profile.css";
 import React, { useEffect, useState } from "react";
+import api from "../api/axiosInstance";
 import axios from "axios";
 
 function Profile() {
@@ -10,7 +11,7 @@ function Profile() {
         const fetchProfile = async () => {
             try {
                 const token = localStorage.getItem('token');
-                const response = await axios.get('http://localhost:3001/profile', {
+                const response = await api.get('http://localhost:3001/profile', {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }
@@ -34,7 +35,7 @@ function Profile() {
         <div className="addUser" id="profile-container">
             <h3>Profile</h3>
             <p><b>Name:</b> {profile.name}</p>
-            <p><b>rating:</b> {profile.rating}</p>
+            <p><b>Rating:</b> {profile.rating}</p>
             <p><b>Wins:</b> {profile.wins}</p>
             <p><b>Losses:</b> {profile.losses}</p>
 		  <p><b>Games Played:</b> {profile.wins + profile.losses}</p>

@@ -3,6 +3,7 @@ import '../Menu/menu.css'
 import DropdownButton from 'react-bootstrap/DropdownButton';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import api from "../api/axiosInstance";
 import axios from 'axios';
 
 
@@ -15,7 +16,7 @@ function DropdownMenu() {
   useEffect(() => {
     const token = localStorage.getItem('token');
     if (token) {
-      axios.get('http://localhost:3001/profile', {
+      api.get('http://localhost:3001/profile', {
         headers: { Authorization: `Bearer ${token}` }
       }).then(res => {
         setIsAdmin(res.data.profile.is_admin === 1);

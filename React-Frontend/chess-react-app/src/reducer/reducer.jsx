@@ -6,12 +6,15 @@ export const reducer = (state, action) => {
     switch (action.type) {
         
      case actionTypes.NEW_MOVE: {
-    let {turn, position} = state;
+    let {turn, position, moveHistory} = state;
     turn = turn === 'w' ? 'b' : 'w';
+
+           const { newPosition, move, piece } = action.payload;
     return {
         ...state,
         turn,
         position: [...state.position, action.payload.newPosition],
+            moveHistory: [...(moveHistory || []), {move, piece}],
         lastMove: {
             piece: action.payload.piece, 
             from: action.payload.from,   

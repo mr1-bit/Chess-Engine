@@ -7,6 +7,11 @@ import { clearCandidateMoves, makeNewMove } from "../reducer/actions/move.jsx";
 
 const Pieces = () => {
 
+    const toChessNotation = (rank, file) => {
+        const files = "abcdefgh";
+        return files[file] + (rank + 1);
+    };
+
     const ref = useRef();
 
     const {appState, dispatch} = useAppContext()

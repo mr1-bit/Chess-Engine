@@ -1,8 +1,9 @@
 :root{
   --tile-size : 100px;
-  --tile-black : #b58863;
-  --tile-white : #f0d9b5;
+  --light-tile: #f0d9b5;
+  --dark-tile: #b58863;
   --bg-color: #202020;
+  --highlight: rgba(0, 0, 0, 0.1);
 
 }
 @media all and (max-width: 450x) {

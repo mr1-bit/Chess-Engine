@@ -3,7 +3,7 @@ import Piece from "./Piece";
 import { useState, useRef} from "react";
 import { createPosition, copyPosition } from "../Board/Bits/helper/helper.jsx";
 import { useAppContext } from "../context/context.jsx";
-import { makeNewMove } from "../reducer/actions/move.jsx";
+import { clearCandidateMoves, makeNewMove } from "../reducer/actions/move.jsx";
 
 const Pieces = () => {
 
@@ -13,7 +13,7 @@ const Pieces = () => {
      
     // console.log("state", appState)
   
-   const currentPosition = appState.position[appState.position.length -1];
+    const currentPosition = appState.position[appState.position.length -1];
     // console.log("current pos2", currentPosition)
 
     const calculatePos = event => {
@@ -34,16 +34,20 @@ const Pieces = () => {
         const data = event.dataTransfer.getData('text');
      
         const [piece, rank, file] = data.split(', ');
-        
-        console.log(piece, file, rank);
-        
-        newPosition[rank][file] = '';
 
-        newPosition[y][x] = piece;
+        if (appState.candidateMoves?.find(m => m[1] === x && m[0] === y)) {
+            if(piece.endsWith('p') && !newPosition[y][x] && x !== file && y !== file) {
+                newPosition[y][file] = ''
+            }
 
-        // console.log("newpos", newPosition)
+            newPosition[Number(rank)][Number(file)] = '';
+            newPosition[y][x] = piece;
+            dispatch(makeNewMove({newPosition})); 
+        }
 
-       dispatch(makeNewMove({newPosition})); 
+        dispatch(clearCandidateMoves());
+
+        // console.log(piece, file, rank);
    
     };
     const onDragOver = (event) => event.preventDefault();

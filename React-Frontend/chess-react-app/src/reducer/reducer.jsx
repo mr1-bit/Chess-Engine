@@ -1,27 +1,45 @@
 import { actionTypes } from "./actions/actionTypes";
 
 export const reducer = (state, action) => {
-    console.log("reducer", state);
-    // console.log("action", action);
     if(action){
-    //    console.log("payload", action.payload.newPosition)
+  
     switch (action.type) {
         
-       case actionTypes.NEW_MOVE: {
-           let {turn, position} = state
-
-           turn = turn === 'w' ? 'B' : "w"
-        return {
-    
-            ...state,
-            turn,
-            position: [...state.position, action.payload.newPosition]
-        };
+     case actionTypes.NEW_MOVE: {
+    let {turn, position} = state;
+    turn = turn === 'w' ? 'b' : 'w';
+    return {
+        ...state,
+        turn,
+        position: [...state.position, action.payload.newPosition],
+        lastMove: {
+            piece: action.payload.piece, 
+            from: action.payload.from,   
+            to: action.payload.to        
+        }
+    };
 }
+        case actionTypes.GENERATE_CANDIDATE_MOVES: {
+            return {
+                ...state,
+                candidateMoves: action.payload.candidateMoves,
+            };
+        }
+
+
+        case actionTypes.CLEAR_CANDIDATE_MOVES: {
+            return {
+                ...state,
+                candidateMoves: [],
+            };
+        }
         default:
             return state;
-    }}
-    else{
+    }
+
+    // When making a move:
+
+    } else {
         return state;
     }
 };

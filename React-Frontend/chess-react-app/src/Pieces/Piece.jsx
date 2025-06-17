@@ -1,79 +1,54 @@
 import { useEffect } from 'react';
 import { useAppContext } from '../context/context';
-import { makeNewMove } from '../reducer/actions/move';
+import { generateCandidateMoves, makeNewMove } from '../reducer/actions/move';
 import { createPosition } from '../Board/Bits/helper/helper';
+// import { generateCandidateMoves } from '../reducer/actions/actionTypes';
+import arbiter from '../arbiter/arbiter';
 
 
 const Piece = ({ piece, file, rank }) => {
   const { appState, dispatch } = useAppContext();
-  const {turn, position} = appState
+  const {turn, position, lastMove} = appState
 
   const currentPosition = position[position.length-1]
 
   // console.log("test pos", currentPosition)
  
 
-  const getMoves = () => {
-    const moves = [];
-    const us = piece[0];
-    const enemy = us === 'w' ? 'b' : 'w';
 
-    const directions = [
-      [-1, 0],
-      [1, 0],
-      [0, -1],
-      [0, 1],
-    ];
+const onDragStart = (event) => {
+  event.dataTransfer.setData('text/plain', `${piece}, ${file}, ${rank}`);
+  event.dataTransfer.effectAllowed = 'move';
 
-    directions.forEach(([dx, dy]) => {
-      for (let i = 1; i < 8; i++) {
-        const x = file + dx * i;
-        const y = rank + dy * i;
+  setTimeout(() => {
+    event.target.style.display = 'none';
+  }, 0);
 
-        if (!currentPosition?.[x]?.[y]) break;
-
-        const target = currentPosition[x][y];
-        if (target.startsWith(us)) break;
-      
-        if (target.startsWith(enemy)) break;
-
-        moves.push([x, y]);
-      }
+  if (turn === piece[0]) {
+    // Make sure to pass file and rank in the correct order!
+    const candidateMoves = arbiter.getRegularMoves({
+      position: currentPosition,
+      piece,
+      previousPosition: position[position.length - 2], // last position in the position array
+      file,   // file first
+      rank,   // rank second
+      lastMove
     });
+    // console.log("candidateMoves ", candidateMoves);
+    // console.log(position[position.length - 2]);
+    // console.log(position)
 
-    return moves;
-  };
-
-  const onDragStart = (event) => {
-    event.dataTransfer.setData('text/plain', `${piece}, ${file}, ${rank}`);
-    event.dataTransfer.effectAllowed = 'move';
-
-    setTimeout(() => {
-      event.target.style.display = 'none';
-    }, 0);
-
-    if (turn === piece[0]) {
-      const candidateMoves = getMoves();
-      console.log("candidateMoves ", candidateMoves);
-    }
-  };
-  const onSomeUserAction = () => {
-    // console.log("newPos ", newPosition)
-    // dispatch(makeNewMove({newPosition}))
-
+    dispatch(generateCandidateMoves({candidateMoves, piece, file, rank}));
+  }
 };
+
 
   const onDragEnd = (event) => {
     event.target.style.display = 'block';
  
     
   };
-  
-  
-  // useEffect(() => {
 
-  //   dispatch(makeNewMove({ currentPosition }));
-  // }, [dispatch, currentPosition]);
 
   return (
     <div

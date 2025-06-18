@@ -1,3 +1,12 @@
+
+
+.move-history-table-wrapper {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    margin-bottom: 0px;
+    /* Optional: min-height: 0; */
+}
+
 .move-history{
 	margin-left: 5px;
 	display: flex;
@@ -12,10 +21,10 @@
 }
 
 .move-history table tbody tr:nth-child(even) {
-    background-color: #b58863; 
+    background-color: rgb(240, 217, 181)
 }
 .move-history table tbody tr:nth-child(odd) {
-    background-color: #f0d9b5; 
+    background-color: rgb(240, 217, 181); 
 }
 
 .move-history table {

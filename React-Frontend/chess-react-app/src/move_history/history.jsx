@@ -33,6 +33,7 @@ function MoveHistory() {
     return (
         <div className="move-history" >
             {/* <h4>Move History</h4> */}
+            <div className="move-history-table-wrapper">
             <table style={{ width: "100%" }}>
                 <thead>
                     <tr>
@@ -43,7 +44,7 @@ function MoveHistory() {
                 </thead>
                 <tbody>
                     {movePairs.map((pair, idx) => (
-                        <tr key={idx}>
+                        <tr key={idx}>  
 					<td>
 					{idx+1}
 					</td>
@@ -61,6 +62,7 @@ function MoveHistory() {
                     ))}
                 </tbody>
             </table>
+            </div>
             <div className="move-history-controls">
                 <button onMouseUp={e => e.currentTarget.blur()}> 
                     <i className="bi bi-arrow-left"></i>

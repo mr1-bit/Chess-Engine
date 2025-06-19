@@ -4,6 +4,7 @@ import Files from "./Bits/Files";
 import {GetCharachter} from "./Bits/helper/helper";
 import Pieces from "../Pieces/Pieces";
 import { useAppContext } from "../context/context";
+import Popup from "../Popup/popup";
 
 
 const Board = () => {
@@ -48,6 +49,7 @@ const getClassName = (i, j) => {
       </div>
       
       <Pieces/>
+      <Popup />
 
       <Files files={files}/>  
 

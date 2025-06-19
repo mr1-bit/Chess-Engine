@@ -1,4 +1,5 @@
 import { actionTypes } from "./actions/actionTypes";
+import { status } from "../App/appConstants";
 
 export const reducer = (state, action) => {
     if(action){
@@ -36,6 +37,23 @@ export const reducer = (state, action) => {
                 candidateMoves: [],
             };
         }
+
+        case actionTypes.PROMOTION_OPEN: {
+            return {
+                ...state,
+                statusPopup: status.promotion,
+                promotionSquare: {...action.payload}
+            };
+        }
+
+        case actionTypes.PROMOTION_CLOSE: {
+            return {
+                ...state,
+                statusPopup: status.ongoing,
+                promotionSquare: null
+            };
+        }
+
         default:
             return state;
     }

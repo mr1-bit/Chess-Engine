@@ -4,6 +4,7 @@ import { useState, useRef} from "react";
 import { createPosition, copyPosition } from "../Board/Bits/helper/helper.jsx";
 import { useAppContext } from "../context/context.jsx";
 import { clearCandidateMoves, makeNewMove } from "../reducer/actions/move.jsx";
+import { openPromotion } from "../reducer/actions/popup.jsx";
 
 const Pieces = () => {
 
@@ -40,9 +41,20 @@ const Pieces = () => {
      
         const [piece, rank, file] = data.split(', ');
 
+
+        const openPromotionBox = (rank, file, x, y) => {
+            dispatch(openPromotion({rank : Number(rank), file : Number(file), x : Number(x), y : Number(y)}))
+        }
+
+
         if (appState.candidateMoves?.find(m => m[1] === x && m[0] === y)) {
             if(piece.endsWith('p') && !newPosition[y][x] && x !== file && y !== file) {
                 newPosition[y][file] = ''
+            }
+            if(piece === 'wp' && x === 7 || piece === 'bp' && x === 0) {
+                openPromotionBox(rank, file, x, y);
+                return;
+
             }
 
             newPosition[Number(rank)][Number(file)] = '';

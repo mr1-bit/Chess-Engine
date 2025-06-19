@@ -23,7 +23,19 @@ const arbiter = {
         } else if(piece.endsWith('p')) {
             return getPawnMoves({position, previousPosition, piece, rank, file, lastMove});
         }
-    }
+    },
+
+
+    // getValidMoves : function({position, piece, rank, file, lastMove, previousPosition}) {
+    //     let moves = this.getRegularMoves({position, piece, rank, file, lastMove, previousPosition});
+    //     if(piece.endsWith('p')) {
+    //        moves = [
+    //         ...moves,
+    //         ...getPawnMoves({position, previousPosition, piece, rank, file, lastMove})
+    //        ]
+    //     }
+    //     return moves;
+    // }
 }
 
 export default arbiter;

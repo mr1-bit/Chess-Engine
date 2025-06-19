@@ -1,0 +1,16 @@
+.popup{
+    right: 0;
+    top: 0;
+    position: absolute;
+    height : calc(8 * var(--tile-size));
+    width: calc(100% - .25 * var(--tile-size));
+    /* background-color: red; */
+}
+.popup-inner{
+    width: 50%;
+    min-height: 12.5%;
+    background: var(--light-tile);
+    position:absolute;
+    border: 8px solid var(--dark-tile);
+    box-shadow: 0 0 10px var(--dark-tile);
+}

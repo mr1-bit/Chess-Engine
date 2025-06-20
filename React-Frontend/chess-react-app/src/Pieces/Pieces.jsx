@@ -97,7 +97,11 @@ const Pieces = () => {
             newPosition[Number(rank)][Number(file)] = '';
        
             newPosition[y][x] = piece;
-            dispatch(makeNewMove({newPosition})); 
+
+             const from = toChessNotation(Number(file), Number(rank));
+        const to = toChessNotation(x, y);
+        const move = `${from}-${to}`;
+            dispatch(makeNewMove({newPosition, move, piece})); 
         }
 
         dispatch(clearCandidateMoves());

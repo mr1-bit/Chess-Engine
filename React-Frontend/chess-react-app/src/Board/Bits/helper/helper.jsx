@@ -8,7 +8,6 @@ export const createPosition = () => {
     for(let i = 0; i < 8; i++) {
         position[i][1] = 'wp';
         position[i][6] = 'bp';
-    
     }
     position[0][0] = 'wr';
     position[1][0] = 'wn';

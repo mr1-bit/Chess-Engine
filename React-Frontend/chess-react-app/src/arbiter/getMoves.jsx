@@ -80,10 +80,11 @@ export const getQueenMoves = ({position, piece, rank, file}) => {
     ];
   };
 
-export const getKingMoves = ({position, piece, rank, file, castling}) => {
+export const getKingMoves = ({position, piece, rank, file, castleDirection}) => {
     const moves = [];
     const us = piece[0];
     const enemy = us === 'w' ? 'b' : 'w';
+    console.log(us)
 
     // Normal king moves
     for (let dx = -1; dx <= 1; dx++) {
@@ -98,44 +99,48 @@ export const getKingMoves = ({position, piece, rank, file, castling}) => {
         }
       }
     }
+    if(file !== 4 || rank % 7 !== 0 || castleDirection === 'none') {
+    return moves;
+  }
 
-    // Castling
-    if (us === 'w' && rank === 0 && file === 4) {
-        // King-side
-        if (
-            castling?.wks &&
-            !position[5][0] && !position[6][0] &&
-            position[7][0] === 'wr'
-        ) {
-            moves.push([6, 0]); // move king to g1
-        }
-        // Queen-side
-        if (
-            castling?.wqs &&
-            !position[3][0] && !position[2][0] && !position[1][0] &&
-            position[0][0] === 'wr'
-        ) {
-            moves.push([2, 0]); // move king to c1
-        }
+  // console.log(piece)
+  if(piece.startsWith('w')) {
+ 
+
+    if(["left", "both"].includes(castleDirection)  &&
+      !position[3][0] &&
+      !position[2][0] && 
+      !position[1][0] &&
+      position[0][0] === 'wr') {
+   
+        moves.push([2, 0]);
     }
-    if (us === 'b' && rank === 7 && file === 4) {
-        // King-side
-        if (
-            castling?.bks &&
-            !position[5][7] && !position[6][7] &&
-            position[7][7] === 'br'
-        ) {
-            moves.push([6, 7]); // move king to g8
-        }
-        // Queen-side
-        if (
-            castling?.bqs &&
-            !position[3][7] && !position[2][7] && !position[1][7] &&
-            position[0][7] === 'br'
-        ) {
-            moves.push([2, 7]); // move king to c8
-        }
+  }
+   if(["right", "both"].includes(castleDirection)  &&
+      !position[5][0] &&
+      !position[6][0] && 
+      position[7][0] === 'wr') {
+      moves.push([6, 0]);
     }
+
+   if(piece.startsWith('b')) {
+    if(["left", "both"].includes(castleDirection)  &&
+      !position[3][7] &&
+      !position[2][7] && 
+      !position[1][7] &&
+      position[0][7] === 'br') {
+        moves.push([2, 7]);
+    }
+  
+    if(["right", "both"].includes(castleDirection)  &&
+      !position[5][7] &&
+      !position[6][7] && 
+      position[7][7] === 'br') {
+      moves.push([6, 7]);
+    }
+  }
+
+    
 
     return moves;
 };
@@ -248,3 +253,98 @@ export function getPawnMoves({ position, piece, rank, file, lastMove, previousPo
       // moves.push([file-1, nextRank]);
     // }
     // moves.push([file, nextRank]);
+
+export const getCastleMoves = ({ position, piece, rank, file, castleDirection }) => {
+  const moves = [];
+
+  if(rank !== 4 || file % 7 !== 0 || castleDirection === 'none') {
+    return moves;
+  }
+  if(piece.startsWith('w')) {
+   
+
+    if(["left", "both"].includes(castleDirection)  &&
+      !position[3][0] &&
+      !position[2][0] && 
+      !position[1][0] &&
+      position[0][0] === 'wr') {
+        moves.push([2, 0]);
+    }
+  }
+   if(["right", "both"].includes(castleDirection)  &&
+      !position[5][0] &&
+      !position[6][0] && 
+      position[7][0] === 'wr') {
+      moves.push([6, 0]);
+    }
+
+   if(piece.startsWith('b')) {
+   
+
+    if(["left", "both"].includes(castleDirection)  &&
+      !position[3][7] &&
+      !position[2][7] && 
+      !position[1][7] &&
+      position[0][7] === 'br') {
+        moves.push([2, 7]);
+    }
+  }
+   if(["right", "both"].includes(castleDirection)  &&
+      !position[5][7] &&
+      !position[6][7] && 
+      position[7][7] === 'br') {
+      moves.push([6, 7]);
+    }
+
+
+    
+    
+  return moves;
+  }
+
+export const getCastleDirections = ({castleDirection, rank, piece, file}) =>{
+  rank = Number(rank)
+  file = Number(file)
+  console.log(file, "file")
+  console.log(piece)
+  const direction = castleDirection[piece[0]]
+
+  console.log(direction)
+
+  if(piece.endsWith('k'))
+    return 'none'
+
+  if (file === 0 && rank === 0){
+
+    if(direction === 'both')return 'right'
+
+    if(direction === 'left') return 'none'
+  }
+
+   if (rank === 7 && file === 0){
+    
+    if(direction === 'both')return 'left'
+
+    if(direction === 'right') return 'none'
+  }
+
+  // black
+
+  if (rank === 0 && file=== 7){
+
+    if(direction === 'both')return 'right'
+
+    if(direction === 'left') return 'none'
+  }
+
+   if (rank === 7 && file === 7){
+    
+    if(direction === 'both')return 'left'
+
+    if(direction === 'right') return 'none'
+  }
+
+  console.log(rank, file)
+
+}
+

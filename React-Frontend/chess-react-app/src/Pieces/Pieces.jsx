@@ -5,6 +5,8 @@ import { createPosition, copyPosition } from "../Board/Bits/helper/helper.jsx";
 import { useAppContext } from "../context/context.jsx";
 import { clearCandidateMoves, makeNewMove } from "../reducer/actions/move.jsx";
 import { openPromotion } from "../reducer/actions/popup.jsx";
+import { updateCastling } from "../reducer/actions/game.jsx";
+import { getCastleDirections } from "../arbiter/getMoves.jsx";
 
 const Pieces = () => {
 
@@ -31,6 +33,21 @@ const Pieces = () => {
         return {x, y};
     };
 
+    const updateCastlingState = ((piece, rank, file) => {
+        const direction = getCastleDirections({
+            castleDirection : appState.castleDirection,
+            piece, rank, file
+        })
+    
+        if(direction){
+            dispatch(updateCastling(direction))
+
+        }
+    }
+    
+    )
+
+
     const ondrop = (event) => {
 
         const newPosition = copyPosition(currentPosition);
@@ -56,8 +73,29 @@ const Pieces = () => {
                 return;
 
             }
+            if(piece.endsWith("k") || piece.endsWith("r")){
+                updateCastlingState(piece, rank, file)
+            }
+
+
+
+            if(piece.endsWith('k')) {
+                // console.log("castling");
+                if(y === 2){
+                    newPosition[0][file] = '';
+                    newPosition[3][file] = piece.startsWith('w') ? 'wr' : 'br';
+                    // newPosition[1][rank] = piece;
+                }
+                 if(y === 6){
+                    newPosition[7][file] = '';
+                    newPosition[5][file] = piece.startsWith('w') ? 'wr' : 'br';
+                    // newPosition[1][rank] = piece;
+                }
+
+            }
 
             newPosition[Number(rank)][Number(file)] = '';
+       
             newPosition[y][x] = piece;
             dispatch(makeNewMove({newPosition})); 
         }

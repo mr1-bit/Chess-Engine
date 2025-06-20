@@ -9,7 +9,7 @@ const popup = () =>{
     };
 
     const {appState, dispatch} = useAppContext();
-    console.log("appState", appState);
+    // console.log("appState", appState);
 
    if(appState.statusPopup === "Ongoing")
     return null;

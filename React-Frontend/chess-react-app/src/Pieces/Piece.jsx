@@ -8,7 +8,7 @@ import arbiter from '../arbiter/arbiter';
 
 const Piece = ({ piece, file, rank }) => {
   const { appState, dispatch } = useAppContext();
-  const {turn, position, lastMove} = appState
+  const {turn, position, lastMove, castleDirection} = appState
 
   const currentPosition = position[position.length-1]
 
@@ -25,15 +25,21 @@ const onDragStart = (event) => {
   }, 0);
 
   if (turn === piece[0]) {
-    // Make sure to pass file and rank in the correct order!
+    const castling = castleDirection[turn];
+
     const candidateMoves = arbiter.getRegularMoves({
       position: currentPosition,
       piece,
+      castleDirection: castling,
       previousPosition: position[position.length - 2], // last position in the position array
       file,   // file first
       rank,   // rank second
       lastMove
     });
+
+    console.log(appState)
+    // console.log("candidateMoves", candidateMoves);
+    
     // console.log("candidateMoves ", candidateMoves);
     // console.log(position[position.length - 2]);
     // console.log(position)

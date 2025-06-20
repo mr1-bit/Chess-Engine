@@ -10,21 +10,20 @@ export const status = {
     'draw': "Draw",
     'promotion': "Promoting",
     'black': "Black",
-    'white': "White"
+    'white': "White",
+    
 }
 
 export const initGameState = {
     position : [createPosition()],
     turn : 'w',
       candidateMoves : [],
-    castling: {
-        wks: true, // white king-side
-        wqs: true, // white queen-side
-        bks: true, // black king-side
-        bqs: true  // black queen-side
-    },
     moveHistory: [],
     statusPopup : status.ongoing,
+    castleDirection: {
+        w: "both",
+        b: "both"
+    },
     promotionSquare: null,
 
 }

@@ -98,9 +98,9 @@ const Pieces = () => {
        
             newPosition[y][x] = piece;
 
-             const from = toChessNotation(Number(file), Number(rank));
-        const to = toChessNotation(x, y);
-        const move = `${from}-${to}`;
+            const from = toChessNotation(Number(file), Number(rank));
+            const to = toChessNotation(x, y);
+            const move = `${from}-${to}`;
             dispatch(makeNewMove({newPosition, move, piece})); 
         }
 

@@ -1,3 +1,10 @@
 #profile-container{
 	width: 20%;
+	background-color: #d2b08e;
+
+}
+
+#profile-container h3{
+
+	color: #202020;
 }

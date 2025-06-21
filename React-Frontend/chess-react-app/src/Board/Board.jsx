@@ -22,7 +22,6 @@ const Board = () => {
   for (let file = 0; file < 8; file++) {
     for (let rank = 0; rank < 8; rank++) {
       if (position[file][rank] === enemy + 'k') {
-        console.log(rank, file)
         return { rank, file };
       }
     }

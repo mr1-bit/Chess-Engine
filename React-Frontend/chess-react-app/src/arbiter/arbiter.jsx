@@ -88,7 +88,31 @@ isPlayerInCheck: function({ position, player }) {
     return false;
 },
 
+hasInsufficientMaterial: function(position) {
+    // Count all pieces except kings and check for pawns, queens, or rooks
+    let nonKingCount = 0;
+    let hasPawn = false;
+    let hasQueenOrRook = false;
+    for (let file = 0; file < 8; file++) {
+        for (let rank = 0; rank < 8; rank++) {
+            const piece = position[file][rank];
+            if (piece && piece !== '' && piece[1].toLowerCase() !== 'k') {
+                nonKingCount++;
+                const type = piece[1].toLowerCase();
+                if (type === 'p') hasPawn = true;
+                if (type === 'q' || type === 'r') hasQueenOrRook = true;
+            }
+        }
+    }
+    // If less than 2 non-king pieces, and no pawns, queens, or rooks, it's a draw
+    return nonKingCount < 2 && !hasPawn && !hasQueenOrRook;
+},
 getGameStatus: function({ position, player, lastMove, previousPosition, castleDirection }) {
+    // Insufficient material check
+    if (this.hasInsufficientMaterial(position)) {
+        return { status : "draw"  };
+    }
+
     // Find the king's position
     let kingPos = null;
     for (let file = 0; file < 8; file++) {

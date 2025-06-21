@@ -28,3 +28,9 @@ export const closePopupMate = () => {
         type : actionTypes.NEW_GAME
     }
 }
+export const closePopupDraw = () => {
+    return {
+        type : actionTypes.MATE_CLOSE,
+        type : actionTypes.NEW_GAME
+    }
+}

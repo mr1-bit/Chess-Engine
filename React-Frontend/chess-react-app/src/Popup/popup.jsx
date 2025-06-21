@@ -1,5 +1,5 @@
 import { useAppContext } from '../context/context.jsx';
-import { closePopup, closePopupMate } from '../reducer/actions/popup.jsx';
+import { closePopup, closePopupDraw, closePopupMate } from '../reducer/actions/popup.jsx';
 import './popup.css';
 import PromotionBox from './promotionBox.jsx';
 
@@ -13,6 +13,9 @@ const Popup = () => {
 
      const onClosePopupMate = () => {
         dispatch(closePopupMate());
+    };
+     const onClosePopupDraw = () => {
+        dispatch(closePopupDraw());
     };
     // Show nothing if ongoing
     if(appState.statusPopup === "Ongoing" || appState.statusPopup === "ongoing")
@@ -29,6 +32,16 @@ const Popup = () => {
                 <div className="popup-inner">
                     <h2>Checkmate!</h2>
                     <button onClick={onClosePopupMate}>Close</button>
+                </div>
+            </div>
+        );
+    }
+      if(appState.statusPopup === "draw" || appState.statusPopup === "Draw") {
+        return (
+            <div className="popup">
+                <div className="popup-inner">
+                    <h2>Draw!</h2>
+                    <button onClick={onClosePopupDraw}>Close</button>
                 </div>
             </div>
         );

@@ -19,3 +19,16 @@
   /* background-color: var(--bg-color); */
 }
 
+.BoardContainer,
+.MoveHistoryContainer {
+  height: 800px;        /* or your preferred value */
+  display: flex;
+  align-items: flex-start; /* Align at the top */
+}
+
+.BoardContainer {
+    width: 800px; /* or your board's width */
+}
+.MoveHistoryContainer {
+    width: 350px; /* or your move list's width */
+}

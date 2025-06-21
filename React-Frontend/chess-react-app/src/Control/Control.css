@@ -1,0 +1,9 @@
+.control{
+	display: flex;
+	flex-direction: column;
+	padding: 10px;
+	padding-left: 20px;
+	text-align: center;
+	height: calc(8*var(--tile-size));
+	width: 300px;
+}

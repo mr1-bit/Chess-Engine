@@ -1,4 +1,5 @@
 import { createPosition } from "../Board/Bits/helper/helper";
+import MovesList from "../Control/Bits/MovesList";
 
 
 
@@ -19,7 +20,7 @@ export const initGameState = {
     position : [createPosition()],
     turn : 'w',
       candidateMoves : [],
-    moveHistory: [],
+    movesList: [],
     statusPopup : status.ongoing,
     castleDirection: {
         w: "both",

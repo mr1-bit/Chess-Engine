@@ -1,5 +1,9 @@
 import Board from '../Board/Board.jsx'
-import MoveHistory from '../move_history/history.jsx';
+import Control from '../Control/Control.jsx';
+import MovesList from '../Control/Bits/MovesList.jsx';
+import TakeBack from '../Control/Bits/TakeBack.jsx';
+
+// import MoveHistory from '../move_history/history.jsx';
 import "../index.css";
 import AppContext from '../context/context';
 import "./home.css"
@@ -17,7 +21,11 @@ function Home(){
 			</div>
 			{/* </AppContext.Provider> */}
 			<div className='MoveHistoryContainer'>
-				<MoveHistory/>	
+				{/* <MoveHistory/>	 */}
+				<Control>
+					<MovesList/>
+					<TakeBack/>
+				</Control>
 			</div>
 			
 		

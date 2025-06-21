@@ -45,4 +45,38 @@ export default function GetCharachter2(file) {
     return String.fromCharCode(file + 96)
 }
 
+export const getNewMoveNotation = ({piece,rank,file, x, y, position,promotesTo}) =>{
+    
+    
+    let note = '';
+    
+    
+    rank = Number(rank);
+    file = Number(file);
+ 
+
+    if (piece[1] === "k" && Math.abs(file - y) === 2) {
+        if (file < y) 
+            return "O-O";
+        else 
+            return "O-O-O";
+  }
+
+   if (piece[1] !== "p") {
+    note += piece[1].toUpperCase();
+    if (position[y][x]) {
+      note += "x";
+    }
+  } else if (rank !== x && file !== y) {
+    note += GetCharachter(file + 1) + 'x';
+  }
+
+  note+= GetCharachter(y + 1) + (x + 1);
+
+  if(promotesTo){
+    note += `=${promotesTo.toUpperCase()}`;
+  }
+
+  return note;
+}
 

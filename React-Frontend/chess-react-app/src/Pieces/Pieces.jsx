@@ -6,7 +6,9 @@ import { useAppContext } from "../context/context.jsx";
 import { clearCandidateMoves, makeNewMove } from "../reducer/actions/move.jsx";
 import { openPromotion } from "../reducer/actions/popup.jsx";
 import { updateCastling } from "../reducer/actions/game.jsx";
+import { getNewMoveNotation } from "../Board/Bits/helper/helper.jsx";
 import { getCastleDirections } from "../arbiter/getMoves.jsx";
+import MovesList from "../Control/Bits/MovesList";
 
 const Pieces = () => {
 
@@ -98,10 +100,14 @@ const Pieces = () => {
        
             newPosition[y][x] = piece;
 
-            const from = toChessNotation(Number(file), Number(rank));
-            const to = toChessNotation(x, y);
-            const move = `${from}-${to}`;
-            dispatch(makeNewMove({newPosition, move, piece})); 
+            // const from = toChessNotation(Number(file), Number(rank));
+            // const to = toChessNotation(x, y);
+            // const move = `${from}-${to}`;
+            const newMove = getNewMoveNotation({
+                piece,rank: file, file: rank, x, y, position: currentPosition
+            })
+            console.log(newMove);
+            dispatch(makeNewMove({newPosition,newMove})); 
         }
 
         dispatch(clearCandidateMoves());

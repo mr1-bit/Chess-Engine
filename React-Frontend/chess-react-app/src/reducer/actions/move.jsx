@@ -1,9 +1,9 @@
 
 import { actionTypes } from "./actionTypes"
-export const makeNewMove = ({newPosition, move, piece, from, to}) => {
+export const makeNewMove = ({newPosition,newMove, from, to}) => {
     return{
         type : actionTypes.NEW_MOVE,
-        payload : {newPosition, move, piece, from, to},
+        payload : {newPosition, newMove, from, to},
     }
 }
 

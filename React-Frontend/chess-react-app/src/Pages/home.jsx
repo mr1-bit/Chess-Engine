@@ -3,6 +3,8 @@ import Control from '../Control/Control.jsx';
 import MovesList from '../Control/Bits/MovesList.jsx';
 import TakeBack from '../Control/Bits/TakeBack.jsx';
 
+
+
 // import MoveHistory from '../move_history/history.jsx';
 import "../index.css";
 import AppContext from '../context/context';
@@ -26,8 +28,7 @@ function Home(){
 					<MovesList/>
 					<TakeBack/>
 				</Control>
-			</div>
-			
+			</div>		
 		
 		</div>
 		</>

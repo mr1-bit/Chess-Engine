@@ -7,6 +7,8 @@ import { useAppContext } from "../context/context";
 import Popup from "../Popup/popup";
 
 
+
+
 const Board = () => {
 
   const ranks = Array(8).fill().map((x, i) => 8 - i);
@@ -14,7 +16,7 @@ const Board = () => {
 
   const {appState} = useAppContext();
 
-  console.log(appState)
+
   const position = appState.position[appState.position.length - 1];
 
   const getEnemyKingSquare = (position, turn) => {
@@ -26,8 +28,11 @@ const Board = () => {
       }
     }
   }
+  
   return null;
 };
+
+
   // console.log(ranks);
   // console.log(files);
 

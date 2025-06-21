@@ -9,6 +9,11 @@ import { updateCastling } from "../reducer/actions/game.jsx";
 import { getNewMoveNotation } from "../Board/Bits/helper/helper.jsx";
 import { getCastleDirections } from "../arbiter/getMoves.jsx";
 import MovesList from "../Control/Bits/MovesList";
+import { getFEN,} from "./stockFishMove.jsx";
+import { useEffect } from "react";
+import { fetchAndDispatchStockfishMove } from "./stockfishApi.jsx";
+
+
 
 const Pieces = () => {
 
@@ -100,9 +105,9 @@ const Pieces = () => {
        
             newPosition[y][x] = piece;
 
-            // const from = toChessNotation(Number(file), Number(rank));
-            // const to = toChessNotation(x, y);
-            // const move = `${from}-${to}`;
+            const from = toChessNotation(Number(file), Number(rank));
+            const to = toChessNotation(x, y);
+            const move = `${from}-${to}`;
             const newMove = getNewMoveNotation({
                 piece,rank: file, file: rank, x, y, position: currentPosition
             })
@@ -112,11 +117,34 @@ const Pieces = () => {
 
         dispatch(clearCandidateMoves());
 
+       
         // console.log(piece, file, rank);
    
     };
+
     const onDragOver = (event) => event.preventDefault();
-    // console.log("current pos", currentPosition)
+  
+
+
+
+const fen = getFEN(currentPosition, appState.turn);
+let depth = 16
+
+useEffect(() => {
+    // Only let Stockfish move for black
+    if (fen && appState.turn === "b") {
+        fetchAndDispatchStockfishMove({
+            currentPosition,
+            turn: appState.turn,
+            dispatch,
+        });
+    }
+}, [fen, depth, dispatch, appState.turn]);
+  
+
+
+
+
    
  return <div className="pieces"
     ref={ref}

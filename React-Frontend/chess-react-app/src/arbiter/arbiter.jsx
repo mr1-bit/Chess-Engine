@@ -1,10 +1,14 @@
+
+
 import { getCastleMoves, getRookMoves } from './getMoves';
 import { getBishopMoves } from './getMoves';
 import { getQueenMoves } from './getMoves';
 import { getKingMoves } from './getMoves';
 import { getKnightMoves } from './getMoves';
 import { getPawnMoves } from './getMoves';
+import { movePiece } from './move';
 
+ 
 
 const arbiter = {
     getRegularMoves: function({position, piece, rank, file, lastMove, previousPosition, castleDirection}) {
@@ -25,17 +29,107 @@ const arbiter = {
         }
     },
 
+    getValidMoves : function({position, piece, rank, file, lastMove, previousPosition, castleDirection}) {
+    let moves = this.getRegularMoves({position, piece, rank, file, lastMove, previousPosition, castleDirection });
+    // Filter out moves that leave the king in check
+    const legalMoves = [];
+    moves.forEach(([x, y]) => {
+        const newPosition = movePiece({position, piece, rank, file, x, y});
+        if (!this.isPlayerInCheck({ position: newPosition, player: piece[0] })) {
+            legalMoves.push([x, y]);
+        }
+    });
+    return legalMoves;
+},
 
-    // getValidMoves : function({position, piece, rank, file, lastMove, previousPosition}) {
-    //     let moves = this.getRegularMoves({position, piece, rank, file, lastMove, previousPosition});
-    //     if(piece.endsWith('p')) {
-    //        moves = [
-    //         ...moves,
-    //         ...getPawnMoves({position, previousPosition, piece, rank, file, lastMove})
-    //        ]
-    //     }
-    //     return moves;
-    // }
-}
+    preformMove: function({position, piece, rank, file, castleDirection}) {
+        return movePiece({position, piece, rank, file, castleDirection})
+    },
+
+isPlayerInCheck: function({ position, player }) {
+    // Find the king's position
+    let kingPos = null;
+    for (let file = 0; file < 8; file++) {
+        for (let rank = 0; rank < 8; rank++) {
+            if (position[file][rank] === player + 'k') {
+                kingPos = { file, rank };
+                // console.log(`King found for ${player} at`, kingPos);
+                break;
+            }
+        }
+    }
+    if (!kingPos) {
+        // console.log(`No king found for ${player}`);
+        return false;
+    }
+
+    // Check if any enemy piece (not king) attacks the king
+    const enemy = player === 'w' ? 'b' : 'w';
+    for (let file = 0; file < 8; file++) {
+        for (let rank = 0; rank < 8; rank++) {
+            const piece = position[file][rank];
+            if (piece && piece[0] === enemy && piece[1] !== 'k') {
+                const moves = this.getRegularMoves({
+                    position,
+                    piece,
+                    file,
+                    rank
+                });
+                // Log each enemy piece and its moves
+                // console.log(`Enemy piece ${piece} at (${file},${rank}) can move to:`, moves);
+                if (moves.some(([x, y]) => x === kingPos.file && y === kingPos.rank)) {
+                    // console.log(`King at ${kingPos.file},${kingPos.rank} is attacked by ${piece} at ${file},${rank}`);
+                    return true;
+                }
+            }
+        }
+    }
+    // console.log(`King at ${kingPos.file},${kingPos.rank} is NOT in check`);
+    return false;
+},
+
+getGameStatus: function({ position, player, lastMove, previousPosition, castleDirection }) {
+    // Check if player is in check
+    const inCheck = this.isPlayerInCheck({ position, player });
+
+    // Check if player has any legal moves
+    let hasLegalMove = false;
+    for (let file = 0; file < 8; file++) {
+        for (let rank = 0; rank < 8; rank++) {
+            const piece = position[file][rank];
+            if (piece && piece[0] === player) {
+                const moves = this.getValidMoves({
+                    position,
+                    piece,
+                    file,
+                    rank,
+                    lastMove,
+                    previousPosition,
+                    castleDirection
+                });
+                console.log(`Legal moves for ${piece} at (${file},${rank}):`, moves);
+                if (moves.length > 0) {
+                    hasLegalMove = true;
+                    break;
+                }
+                else{
+                    console.log('mate')
+                }
+            }
+        }
+        if (hasLegalMove) break;
+    }
+
+    if (inCheck && !hasLegalMove) {
+        console.log(`CHECKMATE for ${player}`);
+        return "mate";
+    }
+    if (inCheck) {
+        console.log(`CHECK for ${player}`);
+        return "check";
+    }
+    console.log(`No check or mate for ${player}`);
+    return "ok";
+},}
 
 export default arbiter;

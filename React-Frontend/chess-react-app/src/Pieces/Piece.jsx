@@ -27,7 +27,7 @@ const onDragStart = (event) => {
   if (turn === piece[0]) {
     const castling = castleDirection[turn];
 
-    const candidateMoves = arbiter.getRegularMoves({
+    const candidateMoves = arbiter.getValidMoves({
       position: currentPosition,
       piece,
       castleDirection: castling,
@@ -37,7 +37,7 @@ const onDragStart = (event) => {
       lastMove
     });
 
-    console.log(appState)
+  
     // console.log("candidateMoves", candidateMoves);
     
     // console.log("candidateMoves ", candidateMoves);

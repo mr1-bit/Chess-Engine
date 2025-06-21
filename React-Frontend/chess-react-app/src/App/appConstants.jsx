@@ -11,6 +11,7 @@ export const status = {
     'promotion': "Promoting",
     'black': "Black",
     'white': "White",
+    'mate': 'Mate'
     
 }
 

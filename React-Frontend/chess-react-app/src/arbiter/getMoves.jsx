@@ -84,66 +84,78 @@ export const getKingMoves = ({position, piece, rank, file, castleDirection}) => 
     const moves = [];
     const us = piece[0];
     const enemy = us === 'w' ? 'b' : 'w';
-    console.log(us)
 
-    // Normal king moves
-    for (let dx = -1; dx <= 1; dx++) {
-      for (let dy = -1; dy <= 1; dy++) {
-        if (dx === 0 && dy === 0) continue;
-        const x = file + dx;
-        const y = rank + dy;
-        if (x < 0 || x > 7 || y < 0 || y > 7) continue;
-        const target = position[x][y];
-        if (!target || target.startsWith(enemy)) {
-          moves.push([x, y]);
+    // Find enemy king position
+    let enemyKingPos = null;
+    for (let x = 0; x < 8; x++) {
+        for (let y = 0; y < 8; y++) {
+            if (position[x][y] === enemy + 'k') {
+                enemyKingPos = [x, y];
+                break;
+            }
         }
-      }
+        if (enemyKingPos) break;
     }
+
+    // Normal king moves, but do not allow moving next to enemy king
+    for (let dx = -1; dx <= 1; dx++) {
+        for (let dy = -1; dy <= 1; dy++) {
+            if (dx === 0 && dy === 0) continue;
+            const x = file + dx;
+            const y = rank + dy;
+            if (x < 0 || x > 7 || y < 0 || y > 7) continue;
+            const target = position[x][y];
+
+            // Prevent moving next to enemy king
+            if (
+                (!target || target.startsWith(enemy)) &&
+                (!enemyKingPos || Math.abs(x - enemyKingPos[0]) > 1 || Math.abs(y - enemyKingPos[1]) > 1)
+            ) {
+                moves.push([x, y]);
+            }
+        }
+    }
+
+    // Castling logic (leave as is)
     if(file !== 4 || rank % 7 !== 0 || castleDirection === 'none') {
-    return moves;
-  }
-
-  // console.log(piece)
-  if(piece.startsWith('w')) {
- 
-
-    if(["left", "both"].includes(castleDirection)  &&
-      !position[3][0] &&
-      !position[2][0] && 
-      !position[1][0] &&
-      position[0][0] === 'wr') {
-   
-        moves.push([2, 0]);
-    }
-  }
-   if(["right", "both"].includes(castleDirection)  &&
-      !position[5][0] &&
-      !position[6][0] && 
-      position[7][0] === 'wr') {
-      moves.push([6, 0]);
+        return moves;
     }
 
-   if(piece.startsWith('b')) {
-    if(["left", "both"].includes(castleDirection)  &&
-      !position[3][7] &&
-      !position[2][7] && 
-      !position[1][7] &&
-      position[0][7] === 'br') {
-        moves.push([2, 7]);
+    if(piece.startsWith('w')) {
+        if(["left", "both"].includes(castleDirection)  &&
+            !position[3][0] &&
+            !position[2][0] && 
+            !position[1][0] &&
+            position[0][0] === 'wr') {
+            moves.push([2, 0]);
+        }
+        if(["right", "both"].includes(castleDirection)  &&
+            !position[5][0] &&
+            !position[6][0] && 
+            position[7][0] === 'wr') {
+            moves.push([6, 0]);
+        }
     }
-  
-    if(["right", "both"].includes(castleDirection)  &&
-      !position[5][7] &&
-      !position[6][7] && 
-      position[7][7] === 'br') {
-      moves.push([6, 7]);
+    if(piece.startsWith('b')) {
+        if(["left", "both"].includes(castleDirection)  &&
+            !position[3][7] &&
+            !position[2][7] && 
+            !position[1][7] &&
+            position[0][7] === 'br') {
+            moves.push([2, 7]);
+        }
+        if(["right", "both"].includes(castleDirection)  &&
+            !position[5][7] &&
+            !position[6][7] && 
+            position[7][7] === 'br') {
+            moves.push([6, 7]);
+        }
     }
-  }
-
-    
 
     return moves;
 };
+
+
 export const getKnightMoves = ({position, piece, rank, file}) => {
     const moves = [];
     const us = piece[0];
@@ -305,11 +317,10 @@ export const getCastleMoves = ({ position, piece, rank, file, castleDirection })
 export const getCastleDirections = ({castleDirection, rank, piece, file}) =>{
   rank = Number(rank)
   file = Number(file)
-  console.log(file, "file")
-  console.log(piece)
+
   const direction = castleDirection[piece[0]]
 
-  console.log(direction)
+  
 
   if(piece.endsWith('k'))
     return 'none'
@@ -344,7 +355,26 @@ export const getCastleDirections = ({castleDirection, rank, piece, file}) =>{
     if(direction === 'right') return 'none'
   }
 
-  console.log(rank, file)
+  
 
 }
 
+
+export const getKingPosition = ({position, player}) => {
+    let kingPos ;
+
+
+
+    position.forEach((file,x) => {
+      rank.forEach((rank, y) => {
+        if (position[x][y].startsWith(player) && position[x][y].endsWith('k')) {
+          kingPos = [x, y]
+          
+          
+        }
+
+      })
+    })
+    return kingPos
+
+}

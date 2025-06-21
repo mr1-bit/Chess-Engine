@@ -6,6 +6,9 @@ export const actionTypes = {
     "PROMOTION_OPEN" : "PROMOTION_OPEN",
     "PROMOTION_CLOSE" : "PROMOTION_CLOSE",
     "POPUP_CLOSE" : "POPUP_CLOSE",
+    "MATE_OPEN": "MATE_OPEN",
+    "MATE_CLOSE" : "MATE_CLOSE",
+    "NEW_GAME" : "NEW_GAME"
 }
 
 export default actionTypes;

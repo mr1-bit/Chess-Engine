@@ -1,28 +1,42 @@
 import { actionTypes } from "./actions/actionTypes";
-import { status } from "../App/appConstants";
+import { initGameState, status } from "../App/appConstants";
+import arbiter from "../arbiter/arbiter";
+import { createPosition } from "../Board/Bits/helper/helper";
 
 export const reducer = (state, action) => {
     if(action){
   
     switch (action.type) {
         
-     case actionTypes.NEW_MOVE: {
-    let {turn, position, moveHistory} = state;
-    turn = turn === 'w' ? 'b' : 'w';
+            case actionTypes.NEW_MOVE: {
+                let {turn, position, moveHistory, castleDirection} = state;
+                turn = turn === 'w' ? 'b' : 'w';
 
-           const { newPosition, move, piece } = action.payload;
-    return {
-        ...state,
-        turn,
-        position: [...state.position, action.payload.newPosition],
-            moveHistory: [...(moveHistory || []), {move, piece}],
-        lastMove: {
-            piece: action.payload.piece, 
-            from: action.payload.from,   
-            to: action.payload.to        
-        }
-    };
-}
+                const { newPosition, move, piece } = action.payload;
+
+                // Call arbiter.getGameStatus here!
+                const statusPopup = arbiter.getGameStatus({
+                    position: newPosition,
+                    player: turn,
+                    lastMove: state.lastMove,
+                    previousPosition: position[position.length - 1],
+                    castleDirection
+                });
+
+                return {
+                    ...state,
+                    turn,
+                    position: [...state.position, newPosition],
+                    moveHistory: [...(moveHistory || []), {move, piece}],
+                    lastMove: {
+                        piece: action.payload.piece, 
+                        from: action.payload.from,   
+                        to: action.payload.to        
+                    },
+                    statusPopup // <-- this will trigger your popup and logs!
+                };
+            }
+
         case actionTypes.GENERATE_CANDIDATE_MOVES: {
             return {
                 ...state,
@@ -53,6 +67,15 @@ export const reducer = (state, action) => {
                 promotionSquare: null
             };
         }
+        case actionTypes.NEW_GAME: {
+    return {
+        ...initGameState
+    };
+}
+    
+        
+        
+
 
 
         case actionTypes.CAN_CASTLE: {
@@ -71,11 +94,23 @@ export const reducer = (state, action) => {
             }
         }
 
+         case actionTypes.MATE_OPEN: {
+            return {
+                ...state,
+                statusPopup: status.mate,
+                promotionSquare: {...action.payload}
+            };
+        }
 
-        default:
-            return state;
+        case actionTypes.MATE_CLOSE: {
+            return {
+                ...state,
+                statusPopup: status.ongoing,
+                promotionSquare: null
+            };
+        }
+    
     }
-
     // When making a move:
 
     } else {

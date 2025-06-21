@@ -28,6 +28,7 @@ const getClassName = (i, j) => {
   const files = Array(8).fill().map((x, i) => i + 1);
 
   const {appState} = useAppContext();
+  console.log(appState)
   const position = appState.position[appState.position.length - 1];
   // console.log(ranks);
   // console.log(files);

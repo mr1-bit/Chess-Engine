@@ -8,7 +8,8 @@ export const actionTypes = {
     "POPUP_CLOSE" : "POPUP_CLOSE",
     "MATE_OPEN": "MATE_OPEN",
     "MATE_CLOSE" : "MATE_CLOSE",
-    "NEW_GAME" : "NEW_GAME"
+    "NEW_GAME" : "NEW_GAME",
+    "TAKE_BACK" : "TAKE_BACK",
 }
 
 export default actionTypes;

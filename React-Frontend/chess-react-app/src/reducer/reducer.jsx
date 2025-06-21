@@ -81,6 +81,26 @@ case actionTypes.NEW_MOVE: {
             };
         }
 
+        case actionTypes.TAKE_BACK: {
+            let {position,movesList,turn} = state;
+            if (position.length > 1){
+                position = position.slice(0,position.length -1);
+                movesList = movesList.slice(0, movesList.length - 1);
+                turn = turn === 'w' ? 'b' : 'w';
+
+                return {
+                    ...state,
+                    position,
+                    movesList,
+                    turn 
+                }
+            }
+                
+        }
+          default : 
+            return state
+
+     
         case actionTypes.PROMOTION_OPEN: {
             return {
                 ...state,
@@ -145,4 +165,6 @@ case actionTypes.NEW_MOVE: {
     } else {
         return state;
     }
+
+     
 };

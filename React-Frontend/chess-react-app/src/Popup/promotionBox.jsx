@@ -1,5 +1,6 @@
 import { copyPosition } from '../Board/Bits/helper/helper';
 import { useAppContext } from '../context/context';
+import { getNewMoveNotation } from '../Board/Bits/helper/helper';
 import { clearCandidateMoves, makeNewMove } from '../reducer/actions/move';
 import './promotionBox.css';
 
@@ -41,8 +42,15 @@ const PromotionBox = ({onClosePopup}) => {
         newPosition[promotionSquare.rank][promotionSquare.file] = '';
         newPosition[promotionSquare.y][promotionSquare.x] = color + option;
 
+         const newMove = getNewMoveNotation({
+            ...promotionSquare,
+            position: appState.position[appState.position.length - 1],
+            promotesTo: option,
+            piece: promotionSquare.x === 7 ? "wp" : "bp",
+        });
+
         dispatch(clearCandidateMoves());
-        dispatch(makeNewMove({newPosition}));
+        dispatch(makeNewMove({newPosition, newMove}));
     }
 
     return (

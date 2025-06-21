@@ -8,30 +8,42 @@ import Popup from "../Popup/popup";
 
 
 const Board = () => {
-const getClassName = (i, j) => {
-  let className = "tile";
-  className += (i + j) % 2 === 0 ? "--dark" : "--light";
 
-  if (appState.candidateMoves?.find(m => m[1] === i && m[0] === j)) {
-    const piece = position[j][i];
-    // if (piece) 
-    //   className += " attacking";
-    //  else 
-    //   className += " highlight";
-    
-    // Do nothing if it's your own piece
-  }
-
-  return className;
-};
   const ranks = Array(8).fill().map((x, i) => 8 - i);
   const files = Array(8).fill().map((x, i) => i + 1);
 
   const {appState} = useAppContext();
+
   console.log(appState)
   const position = appState.position[appState.position.length - 1];
+
+  const getEnemyKingSquare = (position, turn) => {
+  const enemy = turn
+  for (let file = 0; file < 8; file++) {
+    for (let rank = 0; rank < 8; rank++) {
+      if (position[file][rank] === enemy + 'k') {
+        console.log(rank, file)
+        return { rank, file };
+      }
+    }
+  }
+  return null;
+};
   // console.log(ranks);
   // console.log(files);
+
+ const getClassName = (i, j) => {
+  let className = "tile";
+  className += (i + j) % 2 === 0 ? "--dark" : "--light";
+
+  // Highlight enemy king
+  const enemyKing = getEnemyKingSquare(position, appState.turn);
+  if (enemyKing && enemyKing.file === j && enemyKing.rank === i && appState.inCheck) {
+    className += " enemy-king-highlight";
+  }
+
+  return className;
+};
 
   return (
     <div className="board">
@@ -42,7 +54,7 @@ const getClassName = (i, j) => {
       <div className="tiles">
           {ranks.map((rank, i) => 
               files.map((file, j) =>
-                  <div key={file+"-"+ rank} className={getClassName(7-i,j)}></div>
+                  <div key={file+"-"+ rank} className={getClassName(7-i, j)}></div>
               )
 
           )

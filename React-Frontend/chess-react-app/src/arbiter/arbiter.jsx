@@ -89,6 +89,16 @@ isPlayerInCheck: function({ position, player }) {
 },
 
 getGameStatus: function({ position, player, lastMove, previousPosition, castleDirection }) {
+    // Find the king's position
+    let kingPos = null;
+    for (let file = 0; file < 8; file++) {
+        for (let rank = 0; rank < 8; rank++) {
+            if (position[file][rank] === player + 'k') {
+                kingPos = { file, rank };
+            }
+        }
+    }
+
     // Check if player is in check
     const inCheck = this.isPlayerInCheck({ position, player });
 
@@ -107,13 +117,9 @@ getGameStatus: function({ position, player, lastMove, previousPosition, castleDi
                     previousPosition,
                     castleDirection
                 });
-                console.log(`Legal moves for ${piece} at (${file},${rank}):`, moves);
                 if (moves.length > 0) {
                     hasLegalMove = true;
                     break;
-                }
-                else{
-                    console.log('mate')
                 }
             }
         }
@@ -121,15 +127,13 @@ getGameStatus: function({ position, player, lastMove, previousPosition, castleDi
     }
 
     if (inCheck && !hasLegalMove) {
-        console.log(`CHECKMATE for ${player}`);
-        return "mate";
+        return { status: "mate", kingPos };
     }
     if (inCheck) {
-        console.log(`CHECK for ${player}`);
-        return "check";
+        return { status: "check", inCheck : true };
     }
-    console.log(`No check or mate for ${player}`);
-    return "ok";
-},}
+    return { status: "ok", kingPos: null };
+},
 
+}
 export default arbiter;

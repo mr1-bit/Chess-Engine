@@ -34,18 +34,6 @@ const Popup = () => {
         );
     }
 
-    // Show check popup
-    if(appState.statusPopup === "check" || appState.statusPopup === "Check") {
-        return (
-            <div className="popup">
-                <div className="popup-inner">
-                    <h2>Check!</h2>
-                    <button onClick={onClosePopup}>Close</button>
-                </div>
-            </div>
-        );
-    }
-
     return null;
 };
 

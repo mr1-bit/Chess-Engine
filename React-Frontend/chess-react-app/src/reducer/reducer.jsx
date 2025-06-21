@@ -8,34 +8,58 @@ export const reducer = (state, action) => {
   
     switch (action.type) {
         
-            case actionTypes.NEW_MOVE: {
-                let {turn, position, moveHistory, castleDirection} = state;
-                turn = turn === 'w' ? 'b' : 'w';
+case actionTypes.NEW_MOVE: {
+    let {turn, position, moveHistory, castleDirection} = state;
+    turn = turn === 'w' ? 'b' : 'w';
 
-                const { newPosition, move, piece } = action.payload;
+    const { newPosition, move, piece } = action.payload;
 
-                // Call arbiter.getGameStatus here!
-                const statusPopup = arbiter.getGameStatus({
-                    position: newPosition,
-                    player: turn,
-                    lastMove: state.lastMove,
-                    previousPosition: position[position.length - 1],
-                    castleDirection
-                });
+    // Get game status
+    const statusResult = arbiter.getGameStatus({
+        position: newPosition,
+        player: turn,
+        lastMove: state.lastMove,
+        previousPosition: position[position.length - 1],
+        castleDirection
+    });
 
-                return {
-                    ...state,
-                    turn,
-                    position: [...state.position, newPosition],
-                    moveHistory: [...(moveHistory || []), {move, piece}],
-                    lastMove: {
-                        piece: action.payload.piece, 
-                        from: action.payload.from,   
-                        to: action.payload.to        
-                    },
-                    statusPopup // <-- this will trigger your popup and logs!
-                };
+    // Support both string and object return from arbiter.getGameStatus
+    let statusPopup, checkedKingSquare, inCheck;
+    if (typeof statusResult === "object") {
+        statusPopup = statusResult.status;
+        checkedKingSquare = statusResult.kingPos;
+        inCheck = statusResult.status === "check";
+    } else {
+        statusPopup = statusResult;
+        inCheck = statusResult === "check";
+        checkedKingSquare = null;
+        if (inCheck) {
+            for (let file = 0; file < 8; file++) {
+                for (let rank = 0; rank < 8; rank++) {
+                    if (newPosition[file][rank] === turn + 'k') {
+                        checkedKingSquare = { file, rank };
+                    }
+                }
             }
+        }
+    }
+
+    return {
+        ...state,
+        turn,
+        position: [...state.position, newPosition],
+        moveHistory: [...(moveHistory || []), {move, piece}],
+        lastMove: {
+            piece: action.payload.piece, 
+            from: action.payload.from,   
+            to: action.payload.to        
+        },
+        statusPopup,
+        checkedKingSquare,
+        inCheck // <-- set inCheck in appState
+    };
+
+}
 
         case actionTypes.GENERATE_CANDIDATE_MOVES: {
             return {

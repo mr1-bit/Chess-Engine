@@ -26,6 +26,7 @@ export const initGameState = {
         b: "both"
     },
     promotionSquare: null,
+    inCheck : false
 
 }
 // export const initialGameState = {

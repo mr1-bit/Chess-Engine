@@ -25,7 +25,7 @@
     background-color: #b58863;;
 }
 
-.highlight::after {
+.highlight:after {
     content: '';
     display: block;
     position: absolute;
@@ -33,19 +33,26 @@
     height: calc(.5*var(--tile-size));
     background: var(--highlight);
     border-radius: 50%;
-    left: 3%;
+    left: 25%;
     
-    align-items: center;
+    
    
 }
 .attacking:after {
+ content: '';
     display: block;
     position: absolute;
-    content: '';
+   
     border: 6px solid var(--highlight);
     width : calc(var(--tile-size) - 12px);
     height : calc(var(--tile-size) - 12px);
     border-radius: 50%;
     left: 0;
     top: 0;
+}
+.enemy-king-highlight{
+    box-shadow: 0 0 0 2px #d90000 inset, 0 0 5px 4px #d91d00;
+    
+    /* Blue border, adjust color as you like */
+    
 }

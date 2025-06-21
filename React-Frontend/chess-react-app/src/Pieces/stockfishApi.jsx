@@ -10,17 +10,19 @@ export async function getStockfishBestMove(fen, depth = 14) {
     return await response.json();
 }
 
-export async function fetchAndDispatchStockfishMove({ currentPosition, turn, dispatch }) {
-    const fen = getFEN(currentPosition, turn);
-    // Random depth between 11 and 16 // 16 is max
+export async function fetchAndDispatchStockfishMove({ currentPosition, turn, dispatch, castling = "KQkq" }) {
+    // Pass castling rights to getFEN
+    const fen = getFEN(currentPosition, turn, castling);
+    // Random depth between 11 and 16 (inclusive)
     const depth = Math.floor(Math.random() * 6) + 10;
     try {
         const data = await getStockfishBestMove(fen, depth);
         if (data && data.success) {
             const move = data.bestmove?.split(" ")[1];
             const board = fenToBoard(fen);
-            const newPosition = applyUCIMove(board, move);
-            dispatch(makeNewMove({ newPosition }));
+            // Pass castling rights to applyUCIMove
+            const { newBoard, newCastling } = applyUCIMove(board, move, castling);
+            dispatch(makeNewMove({ newPosition: newBoard, castling: newCastling }));
         } else if (data && (data.data || data.error)) {
             console.error("Stockfish API error:", data.data || data.error);
         } else {

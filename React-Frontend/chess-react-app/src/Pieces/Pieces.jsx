@@ -128,7 +128,7 @@ const Pieces = () => {
 
 
 const fen = getFEN(currentPosition, appState.turn);
-let depth = 16
+let depth = 15
 
 useEffect(() => {
     // Only let Stockfish move for black

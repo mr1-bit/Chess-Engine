@@ -66,27 +66,17 @@ function algebraicToIndices(square) {
 }
 
 // Apply UCI move to [file][rank] board
-export function applyUCIMove(board, move) {
-  if (!move || move.length < 4) return board.map(col => col.slice());
+export function applyUCIMove(board, move, castling = "KQkq") {
+  if (!move || move.length < 4) return { newBoard: board.map(col => col.slice()), newCastling: castling };
   const [from, to] = [move.slice(0, 2), move.slice(2, 4)];
   const [fromFile, fromRank] = algebraicToIndices(from);
   const [toFile, toRank] = algebraicToIndices(to);
   const piece = board[fromFile][fromRank];
   const newBoard = board.map(col => col.slice());
+  let newCastling = castling;
 
-  // Handle castling for king moves
-  if (piece && piece[1] === "k" && Math.abs(toFile - fromFile) === 2 && fromRank === toRank) {
-    // Kingside castling
-    if (toFile === 6) {
-      newBoard[7][fromRank] = "";
-      newBoard[5][fromRank] = piece[0] + "r";
-    }
-    // Queenside castling
-    if (toFile === 2) {
-      newBoard[0][fromRank] = "";
-      newBoard[3][fromRank] = piece[0] + "r";
-    }
-  }
+  // Do NOT move the rook here for castling; just move the king
+  // (Stockfish will always send the king move, and you handle rook for player elsewhere)
 
   // Handle promotion move like e7e8q in fen
   let promotedPiece = piece;
@@ -94,7 +84,26 @@ export function applyUCIMove(board, move) {
     promotedPiece = piece[0] + move[4].toLowerCase();
   }
 
+  // Update castling rights if king or rook moves
+  if (piece) {
+    // White king moves
+    if (piece === "wk") newCastling = newCastling.replace(/K|Q/g, "");
+    // Black king moves
+    if (piece === "bk") newCastling = newCastling.replace(/k|q/g, "");
+    // White rook moves
+    if (piece === "wr") {
+      if (fromFile === 0 && fromRank === 0) newCastling = newCastling.replace("Q", "");
+      if (fromFile === 7 && fromRank === 0) newCastling = newCastling.replace("K", "");
+    }
+    // Black rook moves
+    if (piece === "br") {
+      if (fromFile === 0 && fromRank === 7) newCastling = newCastling.replace("q", "");
+      if (fromFile === 7 && fromRank === 7) newCastling = newCastling.replace("k", "");
+    }
+  }
+
   newBoard[fromFile][fromRank] = "";
   newBoard[toFile][toRank] = promotedPiece;
-  return newBoard;
+  if (newCastling === "") newCastling = "-";
+  return { newBoard, newCastling };
 }

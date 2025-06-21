@@ -78,19 +78,23 @@ export function applyUCIMove(board, move) {
   if (piece && piece[1] === "k" && Math.abs(toFile - fromFile) === 2 && fromRank === toRank) {
     // Kingside castling
     if (toFile === 6) {
-      // Move rook from h-file to f-file
       newBoard[7][fromRank] = "";
       newBoard[5][fromRank] = piece[0] + "r";
     }
     // Queenside castling
     if (toFile === 2) {
-      // Move rook from a-file to d-file
       newBoard[0][fromRank] = "";
       newBoard[3][fromRank] = piece[0] + "r";
     }
   }
 
+  // Handle promotion move like e7e8q in fen
+  let promotedPiece = piece;
+  if (move.length === 5 && piece && piece[1] === "p") {
+    promotedPiece = piece[0] + move[4].toLowerCase();
+  }
+
   newBoard[fromFile][fromRank] = "";
-  newBoard[toFile][toRank] = piece;
+  newBoard[toFile][toRank] = promotedPiece;
   return newBoard;
 }

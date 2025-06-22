@@ -27,16 +27,19 @@ const Popup = () => {
 
     // Show checkmate popup
     if(appState.statusPopup === "mate" || appState.statusPopup === "Mate") {
+        const winnerColor = appState.turn === "w" ? "Black" : "White";
         return (
             <div className="popup">
                 <div className="popup-inner">
                     <h2>Checkmate!</h2>
+                    <h3>{winnerColor} won!</h3>
                     <button onClick={onClosePopupMate}>Close</button>
                 </div>
             </div>
         );
     }
       if(appState.statusPopup === "draw" || appState.statusPopup === "Draw") {
+
         return (
             <div className="popup">
                 <div className="popup-inner">

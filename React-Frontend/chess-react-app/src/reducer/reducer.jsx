@@ -67,6 +67,13 @@ case actionTypes.NEW_MOVE: {
 
 }
 
+        case "SET_USER_COLOR": {
+            return {
+                ...state,
+                userColor: action.payload,
+            };
+        }
+
         case actionTypes.GENERATE_CANDIDATE_MOVES: {
             return {
                 ...state,

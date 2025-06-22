@@ -152,14 +152,14 @@ let depth = 15
 
 useEffect(() => {
     // Only let Stockfish move for black
-    if (fen && appState.turn === "b" && !appState.justUndid) {
+    if (fen && appState.turn !== appState.userColor && !appState.justUndid ) {
         fetchAndDispatchStockfishMove({
             currentPosition,
             turn: appState.turn,
             dispatch,
         });
     }
-}, [fen, depth, dispatch, appState.turn, appState.justUndid]);
+}, [fen, depth, dispatch, appState.turn, appState.justUndid, appState.userColor]);
   
 
 

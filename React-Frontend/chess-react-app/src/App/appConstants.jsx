@@ -28,7 +28,8 @@ export const initGameState = {
     },
     promotionSquare: null,
     inCheck : false,
-    canCastle : true
+    canCastle : true,
+    userColor: 'w',
 
 
 }

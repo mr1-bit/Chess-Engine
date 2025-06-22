@@ -2,6 +2,7 @@ import Board from '../Board/Board.jsx'
 import Control from '../Control/Control.jsx';
 import MovesList from '../Control/Bits/MovesList.jsx';
 import TakeBack from '../Control/Bits/TakeBack.jsx';
+import SwapColorsButton from '../Control/color.jsx';
 
 
 
@@ -27,6 +28,7 @@ function Home(){
 				<Control>
 					<MovesList/>
 					<TakeBack/>
+					<SwapColorsButton/>
 				</Control>
 			</div>		
 		

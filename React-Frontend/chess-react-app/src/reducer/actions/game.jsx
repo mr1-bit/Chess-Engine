@@ -8,3 +8,8 @@ export const updateCastling = direction => {
     }
 
 }
+
+export const setUserColor = (color) => ({
+    type: "SET_USER_COLOR",
+    payload: color,
+});

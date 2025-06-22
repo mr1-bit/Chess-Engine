@@ -84,22 +84,42 @@ const Pieces = () => {
                 updateCastlingState(piece, rank, file)
             }
 
+            console.log(appState.canCastle)
 
-
-            if(piece.endsWith('k')) {
+            if(piece.endsWith('k')&& appState.canCastle) {
                 // console.log("castling");
                 if(y === 2){
                     newPosition[0][file] = '';
                     newPosition[3][file] = piece.startsWith('w') ? 'wr' : 'br';
                     // newPosition[1][rank] = piece;
+                      appState.canCastle = false
+                   
                 }
                  if(y === 6){
                     newPosition[7][file] = '';
                     newPosition[5][file] = piece.startsWith('w') ? 'wr' : 'br';
                     // newPosition[1][rank] = piece;
+                      appState.canCastle = false
                 }
 
             }
+            if (
+                piece.endsWith('k') &&
+                Number(file) === 4 && // king starts on file 4 (e-file)
+                (y === 2 || y === 6) &&
+                Number(rank) === y    // king stays on the same rank
+                ) {
+                    // Queenside castling
+                    if (y === 2) {
+                        newPosition[0][x] = '';
+                        newPosition[3][x] = piece.startsWith('w') ? 'wr' : 'br';
+                    }
+                    // Kingside castling
+                    if (y === 6) {
+                        newPosition[7][x] = '';
+                        newPosition[5][x] = piece.startsWith('w') ? 'wr' : 'br';
+                    }
+                }
 
             newPosition[Number(rank)][Number(file)] = '';
        

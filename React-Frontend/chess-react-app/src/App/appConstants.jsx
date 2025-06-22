@@ -27,7 +27,9 @@ export const initGameState = {
         b: "both"
     },
     promotionSquare: null,
-    inCheck : false
+    inCheck : false,
+    canCastle : true
+
 
 }
 // export const initialGameState = {

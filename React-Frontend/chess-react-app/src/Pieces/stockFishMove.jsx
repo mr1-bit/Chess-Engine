@@ -65,8 +65,11 @@ function algebraicToIndices(square) {
   return [file, rank];
 }
 
-// Apply UCI move to [file][rank] board
-export function applyUCIMove(board, move, castling = "KQkq") {
+
+export function applyUCIMove(board, move, castling = "KQkq", isPlayerMove = false) {
+  if (isPlayerMove) {
+    throw new Error("applyUCIMove should not be used for player moves!");
+  }
   if (!move || move.length < 4) return { newBoard: board.map(col => col.slice()), newCastling: castling };
   const [from, to] = [move.slice(0, 2), move.slice(2, 4)];
   const [fromFile, fromRank] = algebraicToIndices(from);
@@ -74,9 +77,6 @@ export function applyUCIMove(board, move, castling = "KQkq") {
   const piece = board[fromFile][fromRank];
   const newBoard = board.map(col => col.slice());
   let newCastling = castling;
-
-  // Do NOT move the rook here for castling; just move the king
-  // (Stockfish will always send the king move, and you handle rook for player elsewhere)
 
   // Handle promotion move like e7e8q in fen
   let promotedPiece = piece;
@@ -102,6 +102,7 @@ export function applyUCIMove(board, move, castling = "KQkq") {
     }
   }
 
+  // Only move the king/piece, do NOT move the rook for castling (handled in player logic)
   newBoard[fromFile][fromRank] = "";
   newBoard[toFile][toRank] = promotedPiece;
   if (newCastling === "") newCastling = "-";

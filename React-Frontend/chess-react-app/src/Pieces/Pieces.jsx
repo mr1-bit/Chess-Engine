@@ -125,23 +125,6 @@ const Pieces = () => {
 
             console.log(appState.canCastle)
 
-            // if(piece.endsWith('k')&& appState.canCastle) {
-            //     // console.log("castling");
-            //     if(y === 2){
-            //         newPosition[0][file] = '';
-            //         newPosition[3][file] = piece.startsWith('w') ? 'wr' : 'br';
-            //         // newPosition[1][rank] = piece;
-            //           appState.canCastle = false
-                   
-            //     }
-            //      if(y === 6){
-            //         newPosition[7][file] = '';
-            //         newPosition[5][file] = piece.startsWith('w') ? 'wr' : 'br';
-            //         // newPosition[1][rank] = piece;
-            //           appState.canCastle = false
-            //     }
-
-            // }
             if (
                 piece.endsWith('k') &&
                 Number(file) === 4 && // king starts on file 4 (e-file)

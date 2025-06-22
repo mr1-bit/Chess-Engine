@@ -53,7 +53,7 @@ case actionTypes.NEW_MOVE: {
         turn,
         movesList,
         position: [...state.position, newPosition],
-        // moveHistory: [...(moveHistory || []), {move, piece}],
+        
         lastMove: {
             piece: action.payload.piece, 
             from: action.payload.from,   

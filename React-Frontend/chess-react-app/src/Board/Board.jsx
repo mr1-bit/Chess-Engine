@@ -60,9 +60,7 @@ const Board = () => {
 };
 
 
-  // console.log(ranks);
-  // console.log(files);
-
+ 
  const getClassName = (i, j) => {
   let className = "tile";
   className += (i + j) % 2 === 0 ? "--dark" : "--light";

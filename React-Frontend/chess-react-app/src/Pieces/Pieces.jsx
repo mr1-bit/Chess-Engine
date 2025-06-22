@@ -142,7 +142,7 @@ const Pieces = () => {
         dispatch(clearCandidateMoves());
 
        
-        // console.log(piece, file, rank);
+        
    
     };
 

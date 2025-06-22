@@ -19,16 +19,3 @@ html, body {
   grid-template-columns: auto 220px;
 
 }
-
-/* html, body {
-    margin: 0;
-    padding: 0;
-    font-family: 'Courier New', Courier, monospace;
-    background-color: #c1c1c1;
-}
-
-.App{
-    display: grid;
-    place-content: center;
-    height: 100vh;
-    background-color: #f0d9b5;} */

@@ -254,18 +254,6 @@ export function getPawnMoves({ position, piece, rank, file, lastMove, previousPo
 }
 
 
-    // if (
-    //   position?.[file - 1]?.[rank] === enemyPawn &&
-    //   position?.[file - 1]?.[rank + 2 * direction] === '' &&
-    //   previousPosition?.[file - 1]?.[rank + direction] === '' &&
-    //   previousPosition?.[file - 1]?.[rank + 2 * direction] === enemyPawn
-    // ) {
-    //   moves.push([ rank + direction], f);
-    //   console.log("moves", moves);
-      // moves.push([file-1, nextRank]);
-    // }
-    // moves.push([file, nextRank]);
-
 export const getCastleMoves = ({ position, piece, rank, file, castleDirection }) => {
   const moves = [];
 

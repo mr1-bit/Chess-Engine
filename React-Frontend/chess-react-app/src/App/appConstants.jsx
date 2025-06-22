@@ -34,7 +34,3 @@ export const initGameState = {
 
 
 }
-// export const initialGameState = {
-//   position: Array(8).fill(null).map(() => Array(8).fill('')),
-//   turn: 'w'
-// };

@@ -16,19 +16,19 @@
   justify-content: center;
   align-items: center;
   height: 94vh;
-  /* background-color: var(--bg-color); */
+  
 }
 
 .BoardContainer,
 .MoveHistoryContainer {
-  height: 800px;        /* or your preferred value */
+  height: 800px;        
   display: flex;
-  align-items: flex-start; /* Align at the top */
+  align-items: flex-start; 
 }
 
 .BoardContainer {
-    width: 800px; /* or your board's width */
+    width: 800px; 
 }
 .MoveHistoryContainer {
-    width: 350px; /* or your move list's width */
+    width: 350px;
 }

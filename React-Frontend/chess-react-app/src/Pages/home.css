@@ -8,5 +8,5 @@
   position: relative;
   width: calc(8 * var(--tile-size));
   height: calc(8 * var(--tile-size));
-  /* margin: 0 auto;  */
+  
 }

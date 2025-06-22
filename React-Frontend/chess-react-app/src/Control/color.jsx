@@ -6,7 +6,9 @@ const SwapColorsButton = () => {
     const { appState, dispatch } = useAppContext();
     const handleSwap = () => {
         const newColor = appState.userColor === "w" ? "b" : "w";
+        appState.isHuman === "w" ? true  : false;
         dispatch(setUserColor(newColor));
+        
     };
     // Disable if any moves have been made
     const disabled = appState.movesList.length > 0;

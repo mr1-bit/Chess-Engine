@@ -319,6 +319,7 @@ export const getCastleDirections = ({castleDirection, rank, piece, file}) =>{
   file = Number(file)
 
   const direction = castleDirection[piece[0]]
+  console.log(direction)
 
   
 

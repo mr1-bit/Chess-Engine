@@ -11,7 +11,7 @@ export async function getStockfishBestMove(fen, depth = 14) {
     return await response.json();
 }
 
-export async function fetchAndDispatchStockfishMove({ currentPosition, turn, dispatch, castling = "KQkq" }) {
+export async function fetchAndDispatchStockfishMove({ currentPosition, turn, dispatch, castling = "KQkq", isPlayerMove}) {
     // Pass castling rights to getFEN
     const fen = getFEN(currentPosition, turn, castling);
     // Random depth between 11 and 16 (inclusive)
@@ -22,7 +22,7 @@ export async function fetchAndDispatchStockfishMove({ currentPosition, turn, dis
             const move = data.bestmove?.split(" ")[1];
             const board = fenToBoard(fen);
             // Pass castling rights to applyUCIMove
-            const { newBoard, newCastling } = applyUCIMove(board, move, castling);
+            const { newBoard, newCastling } = applyUCIMove(board, move, castling, isPlayerMove);
             if (move && move.length >= 4) {
                 const fromFile = move.charCodeAt(0) - 97; // 'a' -> 0
                 const fromRank = parseInt(move[1], 10) - 1;

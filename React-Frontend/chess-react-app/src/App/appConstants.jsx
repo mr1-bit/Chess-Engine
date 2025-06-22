@@ -30,6 +30,7 @@ export const initGameState = {
     inCheck : false,
     canCastle : true,
     userColor: 'w',
+    isHuman : true,
 
 
 }

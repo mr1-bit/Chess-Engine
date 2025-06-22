@@ -104,7 +104,7 @@ export function applyUCIMove(board, move, castling = "KQkq", isPlayerMove = fals
 
 
     // Handle castling for king moves
-  if (piece && piece[1] === "k" && Math.abs(toFile - fromFile) === 2 && fromRank === toRank) {
+  if (piece && piece[1] === "k" && Math.abs(toFile - fromFile) === 2 && fromRank === toRank && !isPlayerMove) {
     // Kingside castling
     if (toFile === 6) {
       newBoard[7][fromRank] = "";

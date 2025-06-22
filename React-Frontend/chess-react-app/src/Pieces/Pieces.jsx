@@ -25,6 +25,10 @@ const Pieces = () => {
     const ref = useRef();
 
     const {appState, dispatch} = useAppContext()
+
+
+    const isPlayerMove = appState.isHuman === "w" ? true  : false;
+
      
     // console.log("state", appState)
   
@@ -40,15 +44,50 @@ const Pieces = () => {
         return {x, y};
     };
 
-    const updateCastlingState = ((piece, rank, file) => {
+    const updateCastlingState = ((piece, rank, file, y, newPosition) => {
         const direction = getCastleDirections({
             castleDirection : appState.castleDirection,
             piece, rank, file
         })
     
         if(direction){
-            dispatch(updateCastling(direction))
 
+            // console.log(direction ,"direction piece")
+            dispatch(updateCastling(direction))
+            if(direction === "none"){
+
+                const canMoveRight = true
+                const canMoveLeft = true
+
+                if(direction === 'right'){
+                    canMoveLeft = false
+            
+                }
+                if(direction === 'left'){
+                    canMoveRight = false
+                }
+             
+                console.log(appState.canDirections)
+                
+
+                if(piece.endsWith('k')&& appState.canCastle) {
+                // console.log("castling");
+                if(y === 2 && canMoveRight){
+                    newPosition[0][file] = '';
+                    newPosition[3][file] = piece.startsWith('w') ? 'wr' : 'br';
+                  
+                   
+                }
+                 if(y === 6 && canMoveRight){
+                    newPosition[7][file] = '';
+                    newPosition[5][file] = piece.startsWith('w') ? 'wr' : 'br';
+                
+                }
+
+            }
+               appState.canCastle = false
+            }
+         
         }
     }
     
@@ -81,28 +120,28 @@ const Pieces = () => {
 
             }
             if(piece.endsWith("k") || piece.endsWith("r")){
-                updateCastlingState(piece, rank, file)
+                updateCastlingState(piece, rank, file, y, newPosition)
             }
 
             console.log(appState.canCastle)
 
-            if(piece.endsWith('k')&& appState.canCastle) {
-                // console.log("castling");
-                if(y === 2){
-                    newPosition[0][file] = '';
-                    newPosition[3][file] = piece.startsWith('w') ? 'wr' : 'br';
-                    // newPosition[1][rank] = piece;
-                      appState.canCastle = false
+            // if(piece.endsWith('k')&& appState.canCastle) {
+            //     // console.log("castling");
+            //     if(y === 2){
+            //         newPosition[0][file] = '';
+            //         newPosition[3][file] = piece.startsWith('w') ? 'wr' : 'br';
+            //         // newPosition[1][rank] = piece;
+            //           appState.canCastle = false
                    
-                }
-                 if(y === 6){
-                    newPosition[7][file] = '';
-                    newPosition[5][file] = piece.startsWith('w') ? 'wr' : 'br';
-                    // newPosition[1][rank] = piece;
-                      appState.canCastle = false
-                }
+            //     }
+            //      if(y === 6){
+            //         newPosition[7][file] = '';
+            //         newPosition[5][file] = piece.startsWith('w') ? 'wr' : 'br';
+            //         // newPosition[1][rank] = piece;
+            //           appState.canCastle = false
+            //     }
 
-            }
+            // }
             if (
                 piece.endsWith('k') &&
                 Number(file) === 4 && // king starts on file 4 (e-file)
@@ -146,9 +185,9 @@ const Pieces = () => {
   
 
 
-
 const fen = getFEN(currentPosition, appState.turn);
 let depth = 15
+
 
 useEffect(() => {
     // Only let Stockfish move for black
@@ -157,6 +196,7 @@ useEffect(() => {
             currentPosition,
             turn: appState.turn,
             dispatch,
+            isPlayerMove /// player (work in progress)
         });
     }
 }, [fen, depth, dispatch, appState.turn, appState.justUndid, appState.userColor]);

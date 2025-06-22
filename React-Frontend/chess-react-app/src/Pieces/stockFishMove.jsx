@@ -102,6 +102,21 @@ export function applyUCIMove(board, move, castling = "KQkq", isPlayerMove = fals
     }
   }
 
+
+    // Handle castling for king moves
+  if (piece && piece[1] === "k" && Math.abs(toFile - fromFile) === 2 && fromRank === toRank) {
+    // Kingside castling
+    if (toFile === 6) {
+      newBoard[7][fromRank] = "";
+      newBoard[5][fromRank] = piece[0] + "r";
+    }
+    // Queenside castling
+    if (toFile === 2) {
+      newBoard[0][fromRank] = "";
+      newBoard[3][fromRank] = piece[0] + "r";
+    }
+  }
+
   // Only move the king/piece, do NOT move the rook for castling (handled in player logic)
   newBoard[fromFile][fromRank] = "";
   newBoard[toFile][toRank] = promotedPiece;

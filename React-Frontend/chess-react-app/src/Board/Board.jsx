@@ -5,7 +5,34 @@ import {GetCharachter} from "./Bits/helper/helper";
 import Pieces from "../Pieces/Pieces";
 import { useAppContext } from "../context/context";
 import Popup from "../Popup/popup";
+import api from "../api/axiosInstance.jsx";
+import { useEffect } from "react";
 
+
+
+
+const GameStatusWatcher = () => {
+  const { appState } = useAppContext();
+
+  useEffect(() => {
+    if (appState.statusPopup === "mate") {
+      // The player who just moved is the winner (because turn already switched)
+      const winner = appState.turn === 'w' ? 'b' : 'w';
+      const userColor = appState.userColor; // "w" or "b"
+      const result = (userColor === winner) ? "win" : "loss";
+
+      api.post("http://localhost:3001/update-stats", { result })
+        .then(res => console.log(res.data.message))
+        .catch(err => console.error(err));
+    }
+    // Optionally handle draws
+    if (appState.statusPopup === "draw") {
+      // api.post(...); // handle draws if you want
+    }
+  }, [appState.statusPopup]);
+
+  return null;
+};
 
 
 
@@ -51,7 +78,7 @@ const Board = () => {
 
   return (
     <div className="board">
-
+      <GameStatusWatcher />
       <Ranks ranks={ranks}/>
     
 

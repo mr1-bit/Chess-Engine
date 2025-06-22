@@ -21,6 +21,7 @@ function App() {
 
   return (
     <AppContext.Provider value={{ appState, dispatch }}>
+      
       <Router>
         <DropdownMenu />
         <Routes>

@@ -169,7 +169,24 @@ app.post('/admin/update-user', authenticateToken, requireAdmin, (req, res) => {
 });
 
 
-
+app.post('/update-stats', authenticateToken, (req, res) => {
+    const userId = req.user.id;
+    const { result } = req.body; // "win" or "loss"
+    let sql;
+    if (result === "win") {
+        sql = 'UPDATE accounts SET wins = wins + 1 WHERE id = ?';
+    } else if (result === "loss") {
+        sql = 'UPDATE accounts SET losses = losses + 1 WHERE id = ?';
+    } else {
+        return res.status(400).send({ success: false, message: "Invalid result" });
+    }
+    conn_db.query(sql, [userId], (err, result) => {
+        if (err) {
+            return res.status(500).send({ success: false, message: "DB fout" });
+        }
+        res.send({ success: true, message: "Stats updated" });
+    });
+});
 
     
 

@@ -61,7 +61,8 @@ case actionTypes.NEW_MOVE: {
         },
         statusPopup,
         checkedKingSquare,
-        inCheck // <-- set inCheck in appState
+        inCheck, // <-- set inCheck in appState
+        justUndid: false,
     };
 
 }
@@ -92,7 +93,8 @@ case actionTypes.NEW_MOVE: {
                     ...state,
                     position,
                     movesList,
-                    turn 
+                    turn,
+                    justUndid: true
                 }
             }
                 

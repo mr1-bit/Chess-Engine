@@ -302,7 +302,7 @@ export const getCastleMoves = ({ position, piece, rank, file, castleDirection })
   return moves;
   }
 
-export const getCastleDirections = ({castleDirection, rank, piece, file}) =>{
+export const getCastleDirections = ({castleDirection, rank, piece, file, inCheck}) =>{
   rank = Number(rank)
   file = Number(file)
 
@@ -311,7 +311,7 @@ export const getCastleDirections = ({castleDirection, rank, piece, file}) =>{
 
   
 
-  if(piece.endsWith('k'))
+  if(piece.endsWith('k') && !inCheck)
     return 'none'
 
   if (file === 0 && rank === 0){

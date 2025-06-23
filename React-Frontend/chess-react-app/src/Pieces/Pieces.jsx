@@ -47,7 +47,7 @@ const Pieces = () => {
     const updateCastlingState = ((piece, rank, file, y, newPosition) => {
         const direction = getCastleDirections({
             castleDirection : appState.castleDirection,
-            piece, rank, file
+            piece, rank, file, inCheck:  appState.inCheck
         })
     
         if(direction){
@@ -70,7 +70,7 @@ const Pieces = () => {
                 console.log(appState.canDirections)
                 
 
-                if(piece.endsWith('k')&& appState.canCastle) {
+                if(piece.endsWith('k')&& appState.canCastle && !appState.inCheck) {
                 // console.log("castling");
                 if(y === 2 && canMoveRight){
                     newPosition[0][file] = '';

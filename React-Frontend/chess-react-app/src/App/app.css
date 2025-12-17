@@ -2,14 +2,15 @@
 
 /* @import url('https://fonts.googleapis.com/css2?family=Sofia+Sans&display=swap'); */
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
-  background:#202020;
+  background: #202020;
   font-family: 'Sofia Sans', sans-serif;
 }
 
-.App{
+.App {
   display: grid;
   place-content: center;
 
@@ -17,5 +18,4 @@ html, body {
 
   font-family: 'Sofia Sans', sans-serif;
   grid-template-columns: auto 220px;
-
 }

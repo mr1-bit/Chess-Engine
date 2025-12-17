@@ -1,28 +1,25 @@
-.promotion-box{
-    height: 13.8%;
+.promotion-box {
+  height: 13.8%;
 }
-.promotion-box .piece{
-    width: 25%;
-    height: 100%;
-    border: 1px solid var(--dark-tile);
- 
+.promotion-box .piece {
+  width: 25%;
+  height: 100%;
+  border: 1px solid var(--dark-tile);
 }
-.promotion-box .piece:hover{
-    box-shadow:  0 0 0 5px var(--dark-tile) inset;
-    transform: scale(1.05);
-}
-
-.promotion-box :is(.wq,.bq){
-    left: 0;
-}
-.promotion-box :is(.wr,.br){
-    left: 25%;
-}
-.promotion-box :is(.wb,.bb){
-    left: 50%;
-}
-.promotion-box :is(.wn,.bn){
-    left: 75%;
+.promotion-box .piece:hover {
+  box-shadow: 0 0 0 5px var(--dark-tile) inset;
+  transform: scale(1.05);
 }
 
-
+.promotion-box :is(.wq, .bq) {
+  left: 0;
+}
+.promotion-box :is(.wr, .br) {
+  left: 25%;
+}
+.promotion-box :is(.wb, .bb) {
+  left: 50%;
+}
+.promotion-box :is(.wn, .bn) {
+  left: 75%;
+}

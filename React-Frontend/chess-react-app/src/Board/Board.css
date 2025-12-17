@@ -1,58 +1,56 @@
 .board {
-    display: grid;
-    position: relative;
-    /* padding-left:  calc(6*var(--tile-size)); */
-    /* width: calc(8.3*var(--tile-size)); */
-    /* justify-content: center; */
-    grid-template-columns: calc(.25*var(--tile-size)) calc(8*var(--tile-size));
+  display: grid;
+  position: relative;
+  /* padding-left:  calc(6*var(--tile-size)); */
+  /* width: calc(8.3*var(--tile-size)); */
+  /* justify-content: center; */
+  grid-template-columns: calc(0.25 * var(--tile-size)) calc(8 * var(--tile-size));
 }
 
 .tiles {
-    display: grid;
-    position: relative;
-    grid-template-columns: repeat(8,var(--tile-size));
-    grid-template-rows: repeat(8,var(--tile-size));
-    width: calc(8*var(--tile-size));
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(8, var(--tile-size));
+  grid-template-rows: repeat(8, var(--tile-size));
+  width: calc(8 * var(--tile-size));
 }
-.tile{
-    position: relative;
+.tile {
+  position: relative;
 }
 
 .tile--light {
-    background-color: #f0d9b5;;
+  background-color: #f0d9b5;
 }
 .tile--dark {
-    background-color: #b58863;;
+  background-color: #b58863;
 }
 
 .highlight:after {
-    content: '';
-    display: block;
-    position: absolute;
-    width: calc(.5*var(--tile-size));
-    height: calc(.5*var(--tile-size));
-    background: var(--highlight);
-    border-radius: 50%;
-    left: 25%;
-    
-    
-   
+  content: '';
+  display: block;
+  position: absolute;
+  width: calc(0.5 * var(--tile-size));
+  height: calc(0.5 * var(--tile-size));
+  background: var(--highlight);
+  border-radius: 50%;
+  left: 25%;
 }
 .attacking:after {
- content: '';
-    display: block;
-    position: absolute;
-   
-    border: 6px solid var(--highlight);
-    width : calc(var(--tile-size) - 12px);
-    height : calc(var(--tile-size) - 12px);
-    border-radius: 50%;
-    left: 0;
-    top: 0;
+  content: '';
+  display: block;
+  position: absolute;
+
+  border: 6px solid var(--highlight);
+  width: calc(var(--tile-size) - 12px);
+  height: calc(var(--tile-size) - 12px);
+  border-radius: 50%;
+  left: 0;
+  top: 0;
 }
-.enemy-king-highlight{
-    box-shadow: 0 0 0 2px #d90000 inset, 0 0 5px 4px #d91d00;
-    
-    /* Blue border, adjust color as you like */
-    
+.enemy-king-highlight {
+  box-shadow:
+    0 0 0 2px #d90000 inset,
+    0 0 5px 4px #d91d00;
+
+  /* Blue border, adjust color as you like */
 }

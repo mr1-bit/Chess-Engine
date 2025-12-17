@@ -1,68 +1,58 @@
-.menuIcon{
-	font-size: 200%;
-	margin: 0;
-	background-color: #f0d9b5;
-
+.menuIcon {
+  font-size: 200%;
+  margin: 0;
+  background-color: #f0d9b5;
 }
-
 
 .dropdown-toggle:focus,
 .dropdown-toggle:active,
 .show > .dropdown-toggle {
-  background-color: #f0d9b5 !important; 
+  background-color: #f0d9b5 !important;
   border-color: #f0d9b5 !important;
-
 }
 
-
-.DropDownToggle{
-	background-color: #f0d9b5;
-	border-radius: 1px;
-
+.DropDownToggle {
+  background-color: #f0d9b5;
+  border-radius: 1px;
 }
 
-.DropDownToggle:hover{
-	background-color: #f0d9b5;
+.DropDownToggle:hover {
+  background-color: #f0d9b5;
 }
 
-
-
-.DropDown{
-	margin: 5px;
-	
+.DropDown {
+  margin: 5px;
 }
 
-.dropdown-toggle:focus, .DropDownToggle:focus {
+.dropdown-toggle:focus,
+.DropDownToggle:focus {
   outline: none !important;
   box-shadow: none !important;
-  border-color: #f0d9b5 !important; 
+  border-color: #f0d9b5 !important;
   background-color: #f0d9b5 !important;
 }
 
-.DropDownItem{
-	text-decoration: none;
-	color: black;
-	background-color: #f0d9b5;
-	padding: 20px;
-	margin: 0;
-	
-	box-shadow: 0 4px 8px 0 rgba(0,0,0, 0,2);
+.DropDownItem {
+  text-decoration: none;
+  color: black;
+  background-color: #f0d9b5;
+  padding: 20px;
+  margin: 0;
+
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0, 2);
 }
 
-.DropDownDiv :hover{
-	background-color: #b58863;
+.DropDownDiv :hover {
+  background-color: #b58863;
 }
 
-
-
-.DropDownDiv{
-	display: block;
-	justify-content: space-between;
-	display: grid;
-	margin: 0px;
-	border: 2px solid black;
-	border-radius: 2px;
-	overflow: none;
-	width: 103px;
-	
+.DropDownDiv {
+  display: block;
+  justify-content: space-between;
+  display: grid;
+  margin: 0px;
+  border: 2px solid black;
+  border-radius: 2px;
+  overflow: none;
+  width: 103px;
 }

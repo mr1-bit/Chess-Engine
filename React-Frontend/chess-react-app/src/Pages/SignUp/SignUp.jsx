@@ -1,13 +1,12 @@
 import React from "react"
 import { useState } from 'react';
 import api from "../../api/axiosInstance";
-import axios from 'axios';
 import "./SignUp.css";
 import { Link } from "react-router-dom";
 
 function SignUp(){
 
-  const [name, setName] = useState('');
+	const [name, setName] = useState('');
     const [password, setPassword] = useState('');
     const [message, setMessage] = useState('');
 

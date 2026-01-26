@@ -30,64 +30,75 @@ const Pieces = () => {
   const currentPosition = appState.position[appState.position.length - 1]
   // console.log("current pos2", currentPosition)
 
-  const calculatePos = event => {
-    // console.log(ref.current.getBoundingClientRect());
-    const { width, left, top } = ref.current.getBoundingClientRect()
-    const size = width / 8
-    const y = Math.floor((event.clientX - left) / size)
-    const x = 7 - Math.floor((event.clientY - top) / size)
-    return { x, y }
-  }
+    const calculatePos = event => {
+        // console.log(ref.current.getBoundingClientRect());
+        const {width, left, top} = ref.current.getBoundingClientRect();
+        const size = width / 8;
+        const y = Math.floor((event.clientX - left) / size);
+        const x = 7 - Math.floor((event.clientY - top) / size);
+        return {x, y};
+    };
 
-  const updateCastlingState = (piece, rank, file, y, newPosition) => {
-    const direction = getCastleDirections({
-      castleDirection: appState.castleDirection,
-      piece,
-      rank,
-      file,
-      inCheck: appState.inCheck,
-    })
+    const updateCastlingState = ((piece, rank, file, y, newPosition) => {
+        const direction = getCastleDirections({
+            castleDirection : appState.castleDirection,
+            piece, rank, file
+        })
+    
+        if(direction){
 
-    if (direction) {
-      // console.log(direction ,"direction piece")
-      dispatch(updateCastling(direction))
-      if (direction === 'none') {
-        const canMoveRight = true
-        const canMoveLeft = true
+            // console.log(direction ,"direction piece")
+            dispatch(updateCastling(direction))
+            if(direction === "none"){
 
-        if (direction === 'right') {
-          canMoveLeft = false
+                const canMoveRight = true
+                const canMoveLeft = true
+
+                if(direction === 'right'){
+                    canMoveLeft = false
+            
+                }
+                if(direction === 'left'){
+                    canMoveRight = false
+                }
+             
+                console.log(appState.canDirections)
+                
+
+                if(piece.endsWith('k')&& appState.canCastle) {
+                // console.log("castling");
+                if(y === 2 && canMoveRight){
+                    newPosition[0][file] = '';
+                    newPosition[3][file] = piece.startsWith('w') ? 'wr' : 'br';
+                  
+                   
+                }
+                 if(y === 6 && canMoveRight){
+                    newPosition[7][file] = '';
+                    newPosition[5][file] = piece.startsWith('w') ? 'wr' : 'br';
+                
+                }
+
+            }
+               appState.canCastle = false
+            }
+         
         }
-        if (direction === 'left') {
-          canMoveRight = false
-        }
-
-        console.log(appState.canDirections)
-
-        if (piece.endsWith('k') && appState.canCastle && !appState.inCheck) {
-          // console.log("castling");
-          if (y === 2 && canMoveRight) {
-            newPosition[0][file] = ''
-            newPosition[3][file] = piece.startsWith('w') ? 'wr' : 'br'
-          }
-          if (y === 6 && canMoveRight) {
-            newPosition[7][file] = ''
-            newPosition[5][file] = piece.startsWith('w') ? 'wr' : 'br'
-          }
-        }
-        appState.canCastle = false
-      }
     }
-  }
+    
+    )
 
-  const ondrop = event => {
-    const newPosition = copyPosition(currentPosition)
 
-    const { x, y } = calculatePos(event)
+    const ondrop = (event) => {
 
-    const data = event.dataTransfer.getData('text')
+        const newPosition = copyPosition(currentPosition);
 
-    const [piece, rank, file] = data.split(', ')
+        const {x, y} = calculatePos(event);
+
+        const data = event.dataTransfer.getData('text');
+     
+        const [piece, rank, file] = data.split(', ');
+
 
     const openPromotionBox = (rank, file, x, y) => {
       dispatch(openPromotion({ rank: Number(rank), file: Number(file), x: Number(x), y: Number(y) }))

@@ -60,7 +60,7 @@ export const reducer = (state, action) => {
         }
       }
 
-      case 'SET_USER_COLOR': {
+      case actionTypes.SET_USER_COLOR: {
         return {
           ...state,
           userColor: action.payload,

@@ -10,6 +10,7 @@ export const actionTypes = {
   MATE_CLOSE: 'MATE_CLOSE',
   NEW_GAME: 'NEW_GAME',
   TAKE_BACK: 'TAKE_BACK',
+  SET_USER_COLOR: 'SET_USER_COLOR',
 }
 
 export default actionTypes

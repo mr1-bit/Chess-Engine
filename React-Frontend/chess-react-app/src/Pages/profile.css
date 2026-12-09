@@ -1,8 +1,14 @@
 #profile-container {
-  width: 20%;
-  background-color: #d2b08e;
+  width: min(520px, calc(100% - 32px));
+  margin: clamp(32px, 8vh, 80px) auto;
+  padding: 32px;
+  color: #ededed;
+  background: linear-gradient(155deg, #292929, #1d1d1d);
+  border: 1px solid #414141;
+  border-radius: 20px;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.35);
 }
 
 #profile-container h3 {
-  color: #202020;
+  color: #f0f0f0;
 }

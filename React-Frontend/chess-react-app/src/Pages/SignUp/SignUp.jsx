@@ -2,13 +2,14 @@ import React from "react"
 import { useState } from 'react';
 import api from "../../api/axiosInstance";
 import "./SignUp.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function SignUp(){
 
 	const [name, setName] = useState('');
     const [password, setPassword] = useState('');
     const [message, setMessage] = useState('');
+	const navigate = useNavigate()
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -20,7 +21,10 @@ function SignUp(){
             });
 
             if (response.data.success) {
-                setMessage("Account succesvol aangemaakt!");
+                setName('')
+                setPassword('')
+                setMessage('')
+                navigate('/')
             } else {
                 setMessage("Registratie mislukt.");
             }
@@ -34,29 +38,29 @@ function SignUp(){
 
 return(
 		<>
-		<div className="addUser">
+		<div className="addUser sign-up-page">
 			<h3>Sign Up</h3>
 			<form action="" onSubmit={handleSubmit} className="addUserForm">
 				<div className="inputGroup">
-					<label htmlFor="name">Name:</label>
+					<label htmlFor="name">Name</label>
 					<input 
 						type="text" 
 						id="name"
 						value={name}
 						placeholder="Enter your Name"
-						autoComplete="off"
+						autoComplete="username"
 						onChange={(e) => setName(e.target.value)}
 						required
 					/>
 				
-					<label htmlFor="name">Password:</label>
+					<label htmlFor="password">Password</label>
 					<input 
-						type="Password" 
-						id="Password"
+						type="password"
+						id="password"
 						value={password}
 						onChange={(e) => setPassword(e.target.value)}
 						placeholder="Enter password"
-						autoComplete="off"
+						autoComplete="new-password"
 						required
 					/>
 					<button type="submit" className="btn btn-success">

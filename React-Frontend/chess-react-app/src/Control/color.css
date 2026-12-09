@@ -1,5 +1,17 @@
 .swap-button {
-  background-color: #d1b588;
-  margin-left: 10%;
-  width: 80%;
+  width: 100%;
+  padding: 0 16px;
+  color: #e7ece8;
+  background: #393939;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.swap-button:hover:not(:disabled) {
+  background: #4a4a4a;
+}
+
+.swap-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }

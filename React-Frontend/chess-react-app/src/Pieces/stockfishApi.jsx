@@ -17,13 +17,12 @@ export async function fetchAndDispatchStockfishMove({
   dispatch,
   castling = 'KQkq',
   isPlayerMove,
+  difficulty = 8,
 }) {
   // Pass castling rights to getFEN
   const fen = getFEN(currentPosition, turn, castling)
-  // Random depth between 11 and 16 (inclusive)
-  const depth = Math.floor(Math.random() * 6) + 10
   try {
-    const data = await getStockfishBestMove(fen, depth)
+    const data = await getStockfishBestMove(fen, difficulty)
     if (data && data.success) {
       const move = data.bestmove?.split(' ')[1]
       const board = fenToBoard(fen)

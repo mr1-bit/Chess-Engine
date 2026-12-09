@@ -4,7 +4,6 @@ import DropdownButton from 'react-bootstrap/DropdownButton'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import api from '../api/axiosInstance'
-import axios from 'axios'
 
 function DropdownMenu() {
   const [loggedIn, setLoggedIn] = useState(false)
@@ -46,7 +45,7 @@ function DropdownMenu() {
     <>
       <div>
         <Dropdown className="DropDown">
-          <Dropdown.Toggle variant="success" id="dropdown-basic" className="DropDownToggle">
+          <Dropdown.Toggle variant="dark" id="dropdown-basic" className="DropDownToggle">
             <i className="bi bi-list menuIcon"></i>
           </Dropdown.Toggle>
           <Dropdown.Menu className="DropDownMenu">
@@ -59,9 +58,11 @@ function DropdownMenu() {
               <Dropdown.Item href="/" className="DropDownItem">
                 <i className="bi bi-house-door-fill"></i> Home
               </Dropdown.Item>
-              <Dropdown.Item href="#/profile" className="DropDownItem">
-                <i className="bi bi-person-circle"></i> Profile
-              </Dropdown.Item>
+              {loggedIn && (
+                <Dropdown.Item href="#/profile" className="DropDownItem">
+                  <i className="bi bi-person-circle"></i> Profile
+                </Dropdown.Item>
+              )}
               {!loggedIn ? (
                 <Dropdown.Item href="#/login" className="DropDownItem">
                   <i className="bi bi-box-arrow-in-right"></i> Login

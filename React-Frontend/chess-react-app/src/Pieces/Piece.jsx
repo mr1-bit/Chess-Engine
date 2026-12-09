@@ -2,19 +2,22 @@ import { useAppContext } from '../context/context'
 import { generateCandidateMoves } from '../reducer/actions/move'
 import arbiter from '../arbiter/arbiter'
 
-const Piece = ({ piece, file, rank }) => {
+const Piece = ({ piece, file, rank, draggable }) => {
   const { appState, dispatch } = useAppContext()
   const { turn, position, lastMove, castleDirection } = appState
 
   const currentPosition = position[position.length - 1]
 
   const onDragStart = event => {
+    if (!draggable) {
+      event.preventDefault()
+      return
+    }
     event.dataTransfer.setData('text/plain', `${piece}, ${file}, ${rank}`)
     event.dataTransfer.effectAllowed = 'move'
-
-    setTimeout(() => {
-      event.target.style.display = 'none'
-    }, 0)
+    const pieceBounds = event.currentTarget.getBoundingClientRect()
+    event.dataTransfer.setDragImage(event.currentTarget, pieceBounds.width / 2, pieceBounds.height / 2)
+    event.currentTarget.classList.add('piece--dragging')
 
     if (turn === piece[0]) {
       const castling = castleDirection[turn]
@@ -34,13 +37,13 @@ const Piece = ({ piece, file, rank }) => {
   }
 
   const onDragEnd = event => {
-    event.target.style.display = 'block'
+    event.currentTarget.classList.remove('piece--dragging')
   }
 
   return (
     <div
       className={`piece ${piece} p-${file}${rank}`}
-      draggable={true}
+      draggable={draggable}
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
     ></div>

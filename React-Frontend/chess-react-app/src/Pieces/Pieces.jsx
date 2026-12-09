@@ -1,24 +1,18 @@
 import './Pieces.css'
 import Piece from './Piece'
-import { useState, useRef } from 'react'
-import { createPosition, copyPosition } from '../Board/Bits/helper/helper.jsx'
+import { useRef } from 'react'
+import { copyPosition } from '../Board/Bits/helper/helper.jsx'
 import { useAppContext } from '../context/context.jsx'
 import { clearCandidateMoves, makeNewMove } from '../reducer/actions/move.jsx'
 import { openPromotion } from '../reducer/actions/popup.jsx'
 import { updateCastling } from '../reducer/actions/game.jsx'
 import { getNewMoveNotation } from '../Board/Bits/helper/helper.jsx'
 import { getCastleDirections } from '../arbiter/getMoves.jsx'
-import MovesList from '../Control/Bits/MovesList'
 import { getFEN } from './stockFishMove.jsx'
 import { useEffect } from 'react'
 import { fetchAndDispatchStockfishMove } from './stockfishApi.jsx'
 
-const Pieces = () => {
-  const toChessNotation = (rank, file) => {
-    const files = 'abcdefgh'
-    return files[file] + (rank + 1)
-  }
-
+const Pieces = ({ gameStarted, difficulty }) => {
   const ref = useRef()
 
   const { appState, dispatch } = useAppContext()
@@ -52,15 +46,6 @@ const Pieces = () => {
             if(direction === "none"){
 
                 const canMoveRight = true
-                const canMoveLeft = true
-
-                if(direction === 'right'){
-                    canMoveLeft = false
-            
-                }
-                if(direction === 'left'){
-                    canMoveRight = false
-                }
              
                 console.log(appState.canDirections)
                 
@@ -90,6 +75,7 @@ const Pieces = () => {
 
 
     const ondrop = (event) => {
+        if (!gameStarted) return
 
         const newPosition = copyPosition(currentPosition);
 
@@ -122,9 +108,6 @@ const Pieces = () => {
 
       newPosition[y][x] = piece
 
-      const from = toChessNotation(Number(file), Number(rank))
-      const to = toChessNotation(x, y)
-      const move = `${from}-${to}`
       const newMove = getNewMoveNotation({
         piece,
         rank: file,
@@ -143,26 +126,41 @@ const Pieces = () => {
   const onDragOver = event => event.preventDefault()
 
   const fen = getFEN(currentPosition, appState.turn)
-  let depth = 15
-
   useEffect(() => {
     // Only let Stockfish move for black
-    if (fen && appState.turn !== appState.userColor && !appState.justUndid) {
+    if (gameStarted && fen && appState.turn !== appState.userColor && !appState.justUndid) {
       fetchAndDispatchStockfishMove({
         currentPosition,
         turn: appState.turn,
         dispatch,
         isPlayerMove, /// player (work in progress)
+        difficulty,
       })
     }
-  }, [fen, depth, dispatch, appState.turn, appState.justUndid, appState.userColor])
+  }, [
+    fen,
+    currentPosition,
+    dispatch,
+    appState.turn,
+    appState.justUndid,
+    appState.userColor,
+    difficulty,
+    gameStarted,
+    isPlayerMove,
+  ])
 
   return (
     <div className="pieces" ref={ref} onDrop={ondrop} onDragOver={onDragOver}>
       {currentPosition.map((r, rank) =>
         r.map((f, file) =>
           currentPosition[file][rank] ? (
-            <Piece key={`${rank}-${file}`} rank={rank} file={file} piece={currentPosition[file][rank]} />
+            <Piece
+              key={`${rank}-${file}`}
+              rank={rank}
+              file={file}
+              piece={currentPosition[file][rank]}
+              draggable={gameStarted && appState.turn === currentPosition[file][rank][0]}
+            />
           ) : null
         )
       )}

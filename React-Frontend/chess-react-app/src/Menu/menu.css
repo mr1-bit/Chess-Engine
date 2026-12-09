@@ -1,23 +1,25 @@
 .menuIcon {
   font-size: 200%;
   margin: 0;
-  background-color: #f0d9b5;
+  color: #dedede;
+  background-color: transparent;
 }
 
 .dropdown-toggle:focus,
 .dropdown-toggle:active,
 .show > .dropdown-toggle {
-  background-color: #f0d9b5 !important;
-  border-color: #f0d9b5 !important;
+  background-color: #3a3a3a !important;
+  border-color: #555 !important;
 }
 
 .DropDownToggle {
-  background-color: #f0d9b5;
-  border-radius: 1px;
+  background-color: #292929;
+  border: 1px solid #444;
+  border-radius: 12px;
 }
 
 .DropDownToggle:hover {
-  background-color: #f0d9b5;
+  background-color: #3a3a3a;
 }
 
 .DropDown {
@@ -28,31 +30,38 @@
 .DropDownToggle:focus {
   outline: none !important;
   box-shadow: none !important;
-  border-color: #f0d9b5 !important;
-  background-color: #f0d9b5 !important;
+  border-color: #555 !important;
+  background-color: #3a3a3a !important;
 }
 
 .DropDownItem {
   text-decoration: none;
-  color: black;
-  background-color: #f0d9b5;
-  padding: 20px;
+  color: #dedede;
+  background-color: transparent;
+  padding: 12px 16px;
   margin: 0;
-
-  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0, 2);
+  border-radius: 8px;
 }
 
-.DropDownDiv :hover {
-  background-color: #b58863;
+.DropDownDiv .DropDownItem:hover,
+.DropDownDiv .DropDownItem:focus {
+  color: #fff;
+  background-color: #3a3a3a;
 }
 
 .DropDownDiv {
-  display: block;
-  justify-content: space-between;
   display: grid;
-  margin: 0px;
-  border: 2px solid black;
-  border-radius: 2px;
-  overflow: none;
-  width: 103px;
+  gap: 4px;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid #444;
+  border-radius: 14px;
+  background: #222;
+  width: 150px;
+}
+
+.DropDownMenu {
+  padding: 0;
+  border: 0;
+  background: transparent;
 }

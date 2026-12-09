@@ -1,38 +1,32 @@
 import './Board.css'
 import Ranks from './bits/Ranks'
 import Files from './Bits/Files'
-import { GetCharachter } from './Bits/helper/helper'
 import Pieces from '../Pieces/Pieces'
 import { useAppContext } from '../context/context'
 import Popup from '../Popup/popup'
 import api from '../api/axiosInstance.jsx'
 import { useEffect } from 'react'
 
-const GameStatusWatcher = () => {
+const GameStatusWatcher = ({ gameStarted, difficulty }) => {
   const { appState } = useAppContext()
 
   useEffect(() => {
-    if (appState.statusPopup === 'mate') {
-      // The player who just moved is the winner (because turn already switched)
-      const winner = appState.turn === 'w' ? 'b' : 'w'
-      const userColor = appState.userColor // "w" or "b"
-      const result = userColor === winner ? 'win' : 'loss'
+    const isMate = ['mate', 'Mate'].includes(appState.statusPopup)
+    const isDraw = ['draw', 'Draw'].includes(appState.statusPopup)
+    if (!gameStarted || (!isMate && !isDraw) || !localStorage.getItem('token')) return
 
-      api
-        .post('http://localhost:3001/update-stats', { result })
-        .then(res => console.log(res.data.message))
-        .catch(err => console.error(err))
-    }
-    // Optionally handle draws
-    if (appState.statusPopup === 'draw') {
-      // api.post(...); // handle draws if you want
-    }
-  }, [appState.statusPopup])
+    const winner = appState.turn === 'w' ? 'b' : 'w'
+    const result = isDraw ? 'draw' : appState.userColor === winner ? 'win' : 'loss'
+
+    api
+      .post('http://localhost:3001/update-stats', { result, difficulty })
+      .catch(error => console.error('Unable to save game result:', error))
+  }, [appState.statusPopup, appState.turn, appState.userColor, difficulty, gameStarted])
 
   return null
 }
 
-const Board = () => {
+const Board = ({ gameStarted, difficulty }) => {
   const ranks = Array(8)
     .fill()
     .map((x, i) => 8 - i)
@@ -72,7 +66,7 @@ const Board = () => {
 
   return (
     <div className="board">
-      <GameStatusWatcher />
+      <GameStatusWatcher gameStarted={gameStarted} difficulty={difficulty} />
       <Ranks ranks={ranks} />
 
       <div className="tiles">
@@ -81,7 +75,7 @@ const Board = () => {
         )}
       </div>
 
-      <Pieces />
+      <Pieces gameStarted={gameStarted && !['mate', 'Mate', 'draw', 'Draw'].includes(appState.statusPopup)} difficulty={difficulty} />
       <Popup />
 
       <Files files={files} />

@@ -1,7 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
 import api from '../api/axiosInstance'
-import axios from 'axios'
 import './loginPage.css'
 import { Link, useNavigate } from 'react-router-dom'
 
@@ -20,9 +19,11 @@ function Login() {
       })
 
       if (response.data.success) {
-        setMessage('Ingelogd als: ' + response.data.user.name)
         localStorage.setItem('token', response.data.token)
         window.dispatchEvent(new Event('storage'))
+        setName('')
+        setPassword('')
+        setMessage('')
         navigate('/')
       }
     } catch (error) {
@@ -32,28 +33,28 @@ function Login() {
   }
   return (
     <>
-      <div className="addUser">
+      <div className="addUser login-page">
         <h3>Sign in</h3>
         <form action="" onSubmit={handleSubmit} className="addUserForm">
           <div className="inputGroup">
-            <label htmlFor="Name">Name:</label>
+            <label htmlFor="name">Name</label>
             <input
               type="text"
-              id="Name"
+              id="name"
               value={name}
               onChange={e => setName(e.target.value)}
               placeholder="Enter your Name"
-              autoComplete="off"
+              autoComplete="username"
               required
             />
-            <label htmlFor="name">Password:</label>
+            <label htmlFor="password">Password</label>
             <input
               type="password"
               id="password"
               value={password}
               onChange={e => setPassword(e.target.value)}
               placeholder="Enter password"
-              autoComplete="off"
+              autoComplete="current-password"
               required
             />
             <button type="submit" className="btn btn-primary">
@@ -62,8 +63,8 @@ function Login() {
           </div>
         </form>
         <div className="login">
-          <p>Dont have an account </p>
-          <Link to="/signup" type="submit" className="btn btn-primary">
+          <p>Don&apos;t have an account?</p>
+          <Link to="/signup" className="btn btn-primary">
             Sign up
           </Link>
           <p>{message}</p>

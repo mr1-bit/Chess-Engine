@@ -8,6 +8,21 @@ const jwt = require('jsonwebtoken')
 require('dotenv').config()
 const JWT_SECRET = 'your_secret_key'
 
+conn_db.query(
+  `CREATE TABLE IF NOT EXISTS game_results (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    account_id INT NOT NULL,
+    player_name VARCHAR(255) NOT NULL,
+    result ENUM('win', 'loss', 'draw') NOT NULL,
+    difficulty TINYINT UNSIGNED NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_game_results_account_id (account_id)
+  ) ENGINE=InnoDB`,
+  err => {
+    if (err) console.error('Could not initialize game_results table:', err)
+  }
+)
+
 module.exports = function (app) {
   const bcrypt = require('bcrypt')
   const saltRounds = 10
@@ -145,20 +160,53 @@ module.exports = function (app) {
 
   app.post('/update-stats', authenticateToken, (req, res) => {
     const userId = req.user.id
-    const { result } = req.body // "win" or "loss"
-    let sql
-    if (result === 'win') {
-      sql = 'UPDATE accounts SET wins = wins + 1 WHERE id = ?'
-    } else if (result === 'loss') {
-      sql = 'UPDATE accounts SET losses = losses + 1 WHERE id = ?'
-    } else {
-      return res.status(400).send({ success: false, message: 'Invalid result' })
+    const { result: outcome, difficulty } = req.body
+    const level = Number(difficulty)
+    if (!['win', 'loss', 'draw'].includes(outcome) || !Number.isInteger(level) || level < 1 || level > 15) {
+      return res.status(400).send({ success: false, message: 'Invalid game result or difficulty' })
     }
-    conn_db.query(sql, [userId], (err, result) => {
+
+    conn_db.query('SELECT name FROM accounts WHERE id = ?', [userId], (err, accounts) => {
       if (err) {
-        return res.status(500).send({ success: false, message: 'DB fout' })
+        console.error('Could not load account for game result:', err)
+        return res.status(500).send({ success: false, message: 'Could not save game result' })
       }
-      res.send({ success: true, message: 'Stats updated' })
+      if (accounts.length === 0) {
+        return res.status(404).send({ success: false, message: 'Account not found' })
+      }
+
+      const saveGameResult = () => {
+        conn_db.query(
+          'INSERT INTO game_results (account_id, player_name, result, difficulty) VALUES (?, ?, ?, ?)',
+          [userId, accounts[0].name, outcome, level],
+          insertError => {
+            if (insertError) {
+              console.error('Could not record game result:', insertError)
+              return res.status(500).send({ success: false, message: 'Could not save game result' })
+            }
+            res.send({ success: true, message: 'Game result saved' })
+          }
+        )
+      }
+
+      if (outcome === 'draw') {
+        return saveGameResult()
+      }
+
+      const sql =
+        outcome === 'win'
+          ? 'UPDATE accounts SET wins = wins + 1 WHERE id = ?'
+          : 'UPDATE accounts SET losses = losses + 1 WHERE id = ?'
+      conn_db.query(sql, [userId], (updateError, updateResult) => {
+        if (updateError) {
+          console.error('Could not update account game stats:', updateError)
+          return res.status(500).send({ success: false, message: 'Could not update game stats' })
+        }
+        if (updateResult.affectedRows === 0) {
+          return res.status(404).send({ success: false, message: 'Account not found' })
+        }
+        saveGameResult()
+      })
     })
   })
 }

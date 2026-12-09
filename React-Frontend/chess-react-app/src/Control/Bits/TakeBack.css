@@ -1,5 +1,17 @@
 .Undo {
-  background-color: #d1b588;
-  width: 80%;
-  height: 100%;
+  width: 100%;
+  padding: 0 16px;
+  color: #e7ece8;
+  background: #393939;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.Undo:hover:not(:disabled) {
+  background: #4a4a4a;
+}
+
+.Undo:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }

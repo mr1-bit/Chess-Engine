@@ -11,11 +11,13 @@
 }
 
 .popup-inner {
-  background: var(--light-tile);
-  border: 8px solid var(--dark-tile);
-  min-width: 300px;
+  color: #f0f0f0;
+  background: #292929;
+  border: 1px solid #484848;
+  border-radius: 18px;
+  min-width: 260px;
   min-height: 100px;
-  padding: 2rem;
+  padding: 1.75rem;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -25,6 +27,9 @@
 }
 
 .popup button {
-  background-color: var(--light-tile);
-  border-color: var(--dark-tile);
+  color: #f0f0f0;
+  background-color: #3c3c3c;
+  border: 1px solid #5a5a5a;
+  border-radius: 10px;
+  padding: 8px 14px;
 }

@@ -1,32 +1,18 @@
 :root {
-  --tile-size: 100px;
+  --tile-size: 68px;
   --light-tile: #f0d9b5;
   --dark-tile: #b58863;
   --bg-color: #202020;
   --highlight: rgba(0, 0, 0, 0.1);
+  color-scheme: dark;
 }
-@media all and (max-width: 450x) {
+
+* {
+  box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
   :root {
-    --tile-size: 50px;
+    --tile-size: min(8.5vw, 54px);
   }
-}
-.BoardContainer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 94vh;
-}
-
-.BoardContainer,
-.MoveHistoryContainer {
-  height: 800px;
-  display: flex;
-  align-items: flex-start;
-}
-
-.BoardContainer {
-  width: 800px;
-}
-.MoveHistoryContainer {
-  width: 350px;
 }

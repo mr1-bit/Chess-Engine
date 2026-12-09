@@ -21,6 +21,7 @@ function Profile() {
           setMessage('Kon profiel niet ophalen.')
         }
       } catch (error) {
+        console.error('Unable to load profile:', error)
         setMessage('Niet ingelogd of server niet bereikbaar.')
       }
     }

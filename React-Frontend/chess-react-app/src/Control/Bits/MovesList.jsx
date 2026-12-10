@@ -1,4 +1,4 @@
-import { useAppContext } from '../../context/context.jsx'
+import { useAppContext } from '../../Context/context.jsx'
 import './MovesList.css'
 const MovesList = () => {
   const {

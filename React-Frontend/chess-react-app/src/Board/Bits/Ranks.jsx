@@ -1,4 +1,4 @@
-import './ranks.css'
+import './Ranks.css'
 function Ranks({ ranks }) {
   return (
     <div className="ranks">

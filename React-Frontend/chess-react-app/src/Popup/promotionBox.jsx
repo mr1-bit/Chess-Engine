@@ -1,5 +1,5 @@
 import { copyPosition } from '../Board/Bits/helper/helper'
-import { useAppContext } from '../context/context'
+import { useAppContext } from '../Context/context'
 import { getNewMoveNotation } from '../Board/Bits/helper/helper'
 import { clearCandidateMoves, makeNewMove } from '../reducer/actions/move'
 import './promotionBox.css'

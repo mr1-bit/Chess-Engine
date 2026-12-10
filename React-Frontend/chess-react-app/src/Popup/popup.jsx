@@ -1,4 +1,4 @@
-import { useAppContext } from '../context/context.jsx'
+import { useAppContext } from '../Context/context.jsx'
 import { closePopup, closePopupDraw, closePopupMate } from '../reducer/actions/popup.jsx'
 import './popup.css'
 import PromotionBox from './promotionBox.jsx'

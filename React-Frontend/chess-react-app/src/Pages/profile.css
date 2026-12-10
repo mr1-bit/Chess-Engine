@@ -1,7 +1,10 @@
 #profile-container {
-  width: min(520px, calc(100% - 32px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 0.9fr);
+  gap: 24px;
+  width: min(840px, calc(100% - 32px));
   margin: clamp(32px, 8vh, 80px) auto;
-  padding: 32px;
+  padding: 28px;
   color: #ededed;
   background: linear-gradient(155deg, #292929, #1d1d1d);
   border: 1px solid #414141;
@@ -10,5 +13,75 @@
 }
 
 #profile-container h3 {
+  margin: 0 0 20px;
   color: #f0f0f0;
+}
+
+.profile-summary p {
+  margin: 0 0 14px;
+}
+
+.game-history {
+  min-width: 0;
+  padding-left: 24px;
+  border-left: 1px solid #414141;
+}
+
+.game-history-list {
+  max-height: 300px;
+  margin: 0;
+  padding: 0 8px 0 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-color: #777 #252525;
+}
+
+.game-history-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #383838;
+  font-size: 0.9rem;
+}
+
+.game-result {
+  text-transform: capitalize;
+}
+
+.game-result-win {
+  color: #83d89b;
+}
+
+.game-result-loss {
+  color: #f28b82;
+}
+
+.game-result-draw {
+  color: #f0ce7a;
+}
+
+.game-history-item time {
+  grid-column: 1 / -1;
+  color: #aaa;
+  font-size: 0.8rem;
+}
+
+.game-history-empty {
+  color: #aaa;
+}
+
+@media (max-width: 620px) {
+  #profile-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 22px;
+  }
+
+  .game-history {
+    padding: 20px 0 0;
+    border-top: 1px solid #414141;
+    border-left: 0;
+  }
 }

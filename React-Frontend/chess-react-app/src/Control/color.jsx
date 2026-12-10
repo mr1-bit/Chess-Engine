@@ -1,5 +1,5 @@
 import { setUserColor } from '../reducer/actions/game.jsx'
-import { useAppContext } from '../context/context.jsx'
+import { useAppContext } from '../Context/context.jsx'
 import './color.css'
 
 const SwapColorsButton = () => {

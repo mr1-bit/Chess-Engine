@@ -1,4 +1,4 @@
-import AppContext from '../context/context'
+import AppContext from '../Context/context'
 import { useReducer } from 'react'
 import { initGameState } from '../App/appConstants'
 import { reducer } from '../reducer/reducer'

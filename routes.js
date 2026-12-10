@@ -6,7 +6,7 @@ const cors = require('cors')
 
 const jwt = require('jsonwebtoken')
 require('dotenv').config()
-const JWT_SECRET = 'your_secret_key'
+const JWT_SECRET = process.env.JWT_SECRET || 'your_secret_key'
 
 conn_db.query(
   `CREATE TABLE IF NOT EXISTS game_results (
@@ -125,6 +125,18 @@ module.exports = function (app) {
         return res.status(404).send({ success: false, message: 'Gebruiker niet gevonden' })
       }
       res.send({ success: true, profile: results[0] })
+    })
+  })
+
+  app.get('/game-results', authenticateToken, (req, res) => {
+    const sql =
+      'SELECT id, result, difficulty, created_at FROM game_results WHERE account_id = ? ORDER BY created_at DESC, id DESC LIMIT 100'
+    conn_db.query(sql, [req.user.id], (err, results) => {
+      if (err) {
+        console.error('Could not load game results:', err)
+        return res.status(500).send({ success: false, message: 'Could not load game results' })
+      }
+      res.send({ success: true, gameResults: results })
     })
   })
 

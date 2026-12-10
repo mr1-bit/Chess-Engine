@@ -19,7 +19,10 @@ api.interceptors.response.use(
     if (error.response && (error.response.status === 401 || error.response.status === 403)) {
       localStorage.removeItem('token')
       window.dispatchEvent(new Event('storage'))
-      window.location.href = '/#/login'
+      const currentPath = window.location.hash.slice(1).split('?')[0].toLowerCase()
+      if (currentPath === '/profile' || currentPath === '/admin') {
+        window.location.hash = '#/login'
+      }
     }
     return Promise.reject(error)
   }

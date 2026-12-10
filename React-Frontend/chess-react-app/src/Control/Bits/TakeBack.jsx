@@ -1,4 +1,4 @@
-import { useAppContext } from '../../context/context'
+import { useAppContext } from '../../Context/context'
 import { takeBack } from '../../reducer/actions/move'
 import './TakeBack.css'
 const TakeBack = () => {

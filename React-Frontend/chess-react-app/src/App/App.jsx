@@ -1,18 +1,18 @@
 import { HashRouter as Router, Routes, Route } from 'react-router-dom'
-import './App.css'
+import './app.css'
 import '../index.css'
-import Home from '../pages/home'
+import Home from '../Pages/home'
 import LoginPage from '../Pages/login'
 import Profile from '../Pages/profile'
 import Layout from '../layout'
 import DropdownMenu from '../Menu/dropdown'
 import Signup from '../Pages/SignUp/SignUp'
-import AppContext from '../context/context'
+import AppContext from '../Context/context'
 import Board from '../Board/Board'
 import { useReducer } from 'react'
 import { reducer } from '../reducer/reducer'
 import { initGameState } from './appConstants'
-import AdminPanel from '../Pages/AdminPanel'
+import AdminPanel from '../Pages/adminPanel'
 
 function App() {
   const [appState, dispatch] = useReducer(reducer, initGameState)

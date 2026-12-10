@@ -1,4 +1,4 @@
-import { useAppContext } from '../context/context'
+import { useAppContext } from '../Context/context'
 import { generateCandidateMoves } from '../reducer/actions/move'
 import arbiter from '../arbiter/arbiter'
 

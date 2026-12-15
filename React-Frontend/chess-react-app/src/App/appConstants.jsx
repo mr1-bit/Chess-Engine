@@ -12,19 +12,29 @@ export const status = {
   mate: 'Mate',
 }
 
-export const initGameState = {
-  position: [createPosition()],
-  turn: 'w',
-  candidateMoves: [],
-  movesList: [],
-  statusPopup: status.ongoing,
-  castleDirection: {
+export const createInitialGameState = () => {
+  const castleDirection = {
     w: 'both',
     b: 'both',
-  },
-  promotionSquare: null,
-  inCheck: false,
-  canCastle: true,
-  userColor: 'w',
-  isHuman: true,
+  }
+
+  return {
+    position: [createPosition()],
+    turn: 'w',
+    candidateMoves: [],
+    movesList: [],
+    statusPopup: status.ongoing,
+    castleDirection,
+    castleHistory: [
+      {
+        castleDirection: { ...castleDirection },
+      },
+    ],
+    promotionSquare: null,
+    inCheck: false,
+    userColor: 'w',
+    isHuman: true,
+  }
 }
+
+export const initGameState = createInitialGameState()

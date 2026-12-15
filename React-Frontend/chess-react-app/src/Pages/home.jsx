@@ -17,7 +17,7 @@ function Home() {
   const isTerminal = ['mate', 'Mate', 'draw', 'Draw'].includes(appState.statusPopup)
 
   useEffect(() => {
-    if (isTerminal) setGameFinished(true)
+    setGameFinished(isTerminal)
   }, [isTerminal])
 
   const handlePlay = () => {

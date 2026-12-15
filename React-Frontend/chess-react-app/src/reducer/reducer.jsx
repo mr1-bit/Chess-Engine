@@ -1,5 +1,5 @@
 import { actionTypes } from "./actions/actionTypes";
-import { initGameState, status } from "../App/appConstants";
+import { createInitialGameState, status } from "../App/appConstants";
 import arbiter from "../arbiter/arbiter";
 
 export const reducer = (state, action) => {
@@ -11,6 +11,12 @@ export const reducer = (state, action) => {
         turn = turn === "w" ? "b" : "w";
 
         const { newPosition, move, piece } = action.payload;
+        const castleHistory = [
+          ...state.castleHistory,
+          {
+            castleDirection: { ...castleDirection },
+          },
+        ];
 
         const statusResult = arbiter.getGameStatus({
           position: newPosition,
@@ -46,6 +52,7 @@ export const reducer = (state, action) => {
           turn,
           movesList,
           position: [...state.position, newPosition],
+          castleHistory,
 
           lastMove: {
             piece: action.payload.piece,
@@ -83,15 +90,25 @@ export const reducer = (state, action) => {
       case actionTypes.TAKE_BACK: {
         let { position, movesList, turn } = state;
         if (position.length > 1) {
-          position = position.slice(0, position.length - 1);
-          movesList = movesList.slice(0, movesList.length - 1);
-          turn = turn === "w" ? "b" : "w";
+          const movesPerTurn = turn === state.userColor ? 2 : 1;
+          const movesToUndo = Math.min(movesPerTurn, position.length - 1);
+          position = position.slice(0, -movesToUndo);
+          movesList = movesList.slice(0, -movesToUndo);
+          for (let i = 0; i < movesToUndo; i++) {
+            turn = turn === "w" ? "b" : "w";
+          }
+          const castleHistory = state.castleHistory.slice(0, -movesToUndo);
+          const previousCastleState = castleHistory[castleHistory.length - 1];
 
           return {
             ...state,
             position,
             movesList,
             turn,
+            castleHistory,
+            castleDirection: {
+              ...previousCastleState.castleDirection,
+            },
             justUndid: true,
           };
         }
@@ -115,15 +132,11 @@ export const reducer = (state, action) => {
         };
       }
       case actionTypes.NEW_GAME: {
-        return {
-          ...initGameState,
-        };
+        return createInitialGameState();
       }
 
       case actionTypes.CAN_CASTLE: {
-        let { turn, castleDirection } = state;
-
-        castleDirection[turn] = action.payload;
+        const { turn, castleDirection } = state;
 
         return {
           ...state,

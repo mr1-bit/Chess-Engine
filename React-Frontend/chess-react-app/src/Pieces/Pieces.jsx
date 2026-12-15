@@ -1,13 +1,13 @@
 import './Pieces.css'
 import Piece from './Piece'
 import { useRef } from 'react'
-import { copyPosition } from '../Board/Bits/helper/helper.jsx'
 import { useAppContext } from '../Context/context.jsx'
 import { clearCandidateMoves, makeNewMove } from '../reducer/actions/move.jsx'
 import { openPromotion } from '../reducer/actions/popup.jsx'
 import { updateCastling } from '../reducer/actions/game.jsx'
 import { getNewMoveNotation } from '../Board/Bits/helper/helper.jsx'
 import { getCastleDirections } from '../arbiter/getMoves.jsx'
+import { movePiece } from '../arbiter/move.jsx'
 import { getFEN } from './stockFishMove.jsx'
 import { useEffect } from 'react'
 import { fetchAndDispatchStockfishMove } from './stockfishApi.jsx'
@@ -33,51 +33,20 @@ const Pieces = ({ gameStarted, difficulty }) => {
         return {x, y};
     };
 
-    const updateCastlingState = ((piece, rank, file, y, newPosition) => {
-        const direction = getCastleDirections({
-            castleDirection : appState.castleDirection,
-            piece, rank, file
-        })
-    
-        if(direction){
+    const updateCastlingState = (piece, rank, file) => {
+      const direction = getCastleDirections({
+        castleDirection: appState.castleDirection,
+        piece,
+        rank,
+        file,
+      })
 
-            // console.log(direction ,"direction piece")
-            dispatch(updateCastling(direction))
-            if(direction === "none"){
-
-                const canMoveRight = true
-             
-                console.log(appState.canDirections)
-                
-
-                if(piece.endsWith('k')&& appState.canCastle) {
-                // console.log("castling");
-                if(y === 2 && canMoveRight){
-                    newPosition[0][file] = '';
-                    newPosition[3][file] = piece.startsWith('w') ? 'wr' : 'br';
-                  
-                   
-                }
-                 if(y === 6 && canMoveRight){
-                    newPosition[7][file] = '';
-                    newPosition[5][file] = piece.startsWith('w') ? 'wr' : 'br';
-                
-                }
-
-            }
-               appState.canCastle = false
-            }
-         
-        }
+      if (direction) dispatch(updateCastling(direction))
     }
-    
-    )
 
 
     const ondrop = (event) => {
         if (!gameStarted) return
-
-        const newPosition = copyPosition(currentPosition);
 
         const {x, y} = calculatePos(event);
 
@@ -91,22 +60,25 @@ const Pieces = ({ gameStarted, difficulty }) => {
     }
 
     if (appState.candidateMoves?.find(m => m[1] === x && m[0] === y)) {
-      if (piece.endsWith('p') && !newPosition[y][x] && x !== file && y !== file) {
-        newPosition[y][file] = ''
-      }
       if ((piece === 'wp' && x === 7) || (piece === 'bp' && x === 0)) {
         openPromotionBox(rank, file, x, y)
         return
       }
       if (piece.endsWith('k') || piece.endsWith('r')) {
-        updateCastlingState(piece, rank, file, y, newPosition)
+        updateCastlingState(piece, rank, file)
       }
 
-      console.log(appState.canCastle)
-
-      newPosition[Number(rank)][Number(file)] = ''
-
-      newPosition[y][x] = piece
+      const newPosition = movePiece({
+        position: currentPosition,
+        piece,
+        rank: Number(file),
+        file: Number(rank),
+        x: y,
+        y: x,
+      })
+      if (piece.endsWith('p') && !currentPosition[y][x] && x !== file && y !== file) {
+        newPosition[y][file] = ''
+      }
 
       const newMove = getNewMoveNotation({
         piece,
